@@ -1,0 +1,72 @@
+[
+  {
+    "id": "column.public.MoMaterialLine.reservedQuantity",
+    "label": "Add column \"reservedQuantity\" to \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "reservedQuantity",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"reservedQuantity\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MoMaterialLine",
+          "reservedQuantity"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"reservedQuantity\" on \"MoMaterialLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"reservedQuantity\"",
+        "sql": "ALTER TABLE \"public\".\"MoMaterialLine\" ADD COLUMN \"reservedQuantity\" numeric DEFAULT '0'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"reservedQuantity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "MoMaterialLine",
+          "reservedQuantity"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"reservedQuantity\" on \"MoMaterialLine\""
+        }
+      },
+      {
+        "description": "verify column \"reservedQuantity\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "MoMaterialLine",
+          "reservedQuantity",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"reservedQuantity\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "MoMaterialLine",
+          "reservedQuantity",
+          "NO"
+        ]
+      }
+    ]
+  }
+]

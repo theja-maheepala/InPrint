@@ -1,0 +1,261 @@
+[
+  {
+    "id": "dropColumn.Warehouse.operatingHours",
+    "label": "Drop column \"operatingHours\" from \"Warehouse\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "operatingHours",
+        "table": "Warehouse"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"operatingHours\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Warehouse",
+          "operatingHours"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"operatingHours\" on \"Warehouse\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"operatingHours\"",
+        "sql": "ALTER TABLE \"public\".\"Warehouse\" DROP COLUMN \"operatingHours\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"operatingHours\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Warehouse",
+          "operatingHours"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"operatingHours\" on \"Warehouse\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.OperatingHours",
+    "label": "Create table \"OperatingHours\"",
+    "summary": "Creates table \"OperatingHours\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"OperatingHours\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"OperatingHours\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"OperatingHours\"",
+        "sql": "CREATE TABLE \"public\".\"OperatingHours\" (\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"schedule\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"OperatingHours\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"OperatingHours\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"OperatingHours\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.Warehouse.operatingHoursId",
+    "label": "Add column \"operatingHoursId\" to \"Warehouse\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "operatingHoursId",
+        "table": "Warehouse"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"operatingHoursId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Warehouse",
+          "operatingHoursId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"operatingHoursId\" on \"Warehouse\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"operatingHoursId\"",
+        "sql": "ALTER TABLE \"public\".\"Warehouse\" ADD COLUMN \"operatingHoursId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"operatingHoursId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Warehouse",
+          "operatingHoursId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"operatingHoursId\" on \"Warehouse\""
+        }
+      },
+      {
+        "description": "verify column \"operatingHoursId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Warehouse",
+          "operatingHoursId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Warehouse.Warehouse_operatingHoursId_idx_61da585f",
+    "label": "Create index \"Warehouse_operatingHoursId_idx_61da585f\" on \"Warehouse\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Warehouse_operatingHoursId_idx_61da585f",
+        "table": "Warehouse"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Warehouse_operatingHoursId_idx_61da585f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Warehouse_operatingHoursId_idx_61da585f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Warehouse_operatingHoursId_idx_61da585f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Warehouse_operatingHoursId_idx_61da585f\"",
+        "sql": "CREATE INDEX \"Warehouse_operatingHoursId_idx_61da585f\" ON \"public\".\"Warehouse\" (\"operatingHoursId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Warehouse_operatingHoursId_idx_61da585f\" exists on \"Warehouse\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Warehouse_operatingHoursId_idx_61da585f\"",
+          "i",
+          "I",
+          "\"public\".\"Warehouse\"",
+          "btree",
+          "[\"operatingHoursId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Warehouse.Warehouse_operatingHoursId_fkey",
+    "label": "Add foreign key \"Warehouse_operatingHoursId_fkey\" on \"Warehouse\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Warehouse_operatingHoursId_fkey",
+        "table": "Warehouse"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Warehouse_operatingHoursId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Warehouse_operatingHoursId_fkey",
+          "public",
+          "\"public\".\"Warehouse\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Warehouse_operatingHoursId_fkey\" on \"Warehouse\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Warehouse_operatingHoursId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Warehouse\"\nADD CONSTRAINT \"Warehouse_operatingHoursId_fkey\"\nFOREIGN KEY (\"operatingHoursId\")\nREFERENCES \"public\".\"OperatingHours\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Warehouse_operatingHoursId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Warehouse_operatingHoursId_fkey",
+          "public",
+          "\"public\".\"Warehouse\"",
+          "f",
+          "[\"operatingHoursId\"]",
+          "\"public\".\"OperatingHours\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]

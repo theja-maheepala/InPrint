@@ -1,5 +1,82 @@
 // use prisma-8
 
+model User {
+  id                 Int        @id @default(autoincrement())
+  email              String     @unique
+  name               String?
+  passwordHash       String
+  role               String     @default("user")
+  mustChangePassword Boolean    @default(true)
+  createdAt          DateTime   @onCreate(now())
+  updatedAt          DateTime   @onCreate(now()) @onUpdate(now())
+  auditLogs          AuditLog[]
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  code        String           @unique
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @onCreate(now())
+  updatedAt   DateTime         @onCreate(now()) @onUpdate(now())
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  code        String           @unique
+  name        String
+  description String?
+  module      String
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  id           Int        @id @default(autoincrement())
+  role         Role       @relation(fields: [roleId], references: [id])
+  roleId       Int
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  permissionId Int
+
+  @@unique([roleId, permissionId])
+}
+
+enum AuditAction {
+  USER_LOGIN
+  USER_LOGOUT
+  USER_CREATED
+  USER_UPDATED
+  USER_PASSWORD_CHANGED
+  ADMIN_SETUP
+  MATERIAL_CREATED
+  MATERIAL_UPDATED
+  MATERIAL_STOCK_RECEIVED
+  MATERIAL_CSV_IMPORTED
+  WAREHOUSE_CREATED
+  OPERATING_HOURS_CREATED
+  MANUFACTURING_ORDER_CREATED
+  MANUFACTURING_ORDER_UPDATED
+  MANUFACTURING_ORDER_DELETED
+  ROLE_CREATED
+  ROLE_UPDATED
+  ROLE_DELETED
+}
+
+model AuditLog {
+  id         Int         @id @default(autoincrement())
+  userId     Int?
+  user       User?       @relation(fields: [userId], references: [id])
+  userEmail  String
+  userName   String?
+  action     AuditAction
+  entityType String?
+  entityId   String?
+  summary    String
+  changes    String?
+  createdAt  DateTime    @onCreate(now())
+}
+
 model ProductCategory {
   id           Int       @id @default(autoincrement())
   categoryName String
@@ -26,6 +103,13 @@ model Product {
   salesPrice         Decimal              @default(0)
   cost               Decimal              @default(0)
   barcode            String?
+  supplier           String?
+  warehouseName      String?
+  binLocation        String?
+  owner              String?
+  onHand             Decimal              @default(0)
+  reserved           Decimal              @default(0)
+  minThreshold       Decimal              @default(0)
   productTaxes       ProductTax[]
   bomHeaders         BomHeader[]
   bomLines           BomLine[]
@@ -51,10 +135,40 @@ model ProductTax {
   taxId     Int
 }
 
+model OperatingHours {
+  id          Int         @id @default(autoincrement())
+  name        String
+  dayFrom     String
+  dayTo       String
+  fromHour    Int
+  fromPeriod  String
+  toHour      Int
+  toPeriod    String
+  schedule    String
+  description String?
+  warehouses  Warehouse[]
+}
+
 model Warehouse {
-  id            Int             @id @default(autoincrement())
-  warehouseName String
-  locations     StockLocation[]
+  id                Int             @id @default(autoincrement())
+  warehouseName     String
+  warehouseCode     String          @unique
+  companyName       String
+  description       String?
+  address           String
+  city              String
+  province          String
+  district          String
+  postalCode        String
+  contactPerson     String
+  contactNumber     String
+  contactEmail      String
+  status            String          @default("Active")
+  storageCapacity   String?
+  operatingHours    OperatingHours? @relation(fields: [operatingHoursId], references: [id])
+  operatingHoursId  Int?
+  remarks           String?
+  locations         StockLocation[]
 }
 
 model StockLocation {
@@ -167,6 +281,7 @@ model MoMaterialLine {
   product          Product            @relation(fields: [productId], references: [id])
   productId        Int
   requiredQuantity Decimal
+  reservedQuantity Decimal            @default(0)
   consumedQuantity Decimal            @default(0)
 }
 

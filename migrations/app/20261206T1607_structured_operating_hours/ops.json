@@ -1,0 +1,500 @@
+[
+  {
+    "id": "column.OperatingHours.dayFrom",
+    "label": "Add column dayFrom to OperatingHours",
+    "summary": "Adds column dayFrom to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"dayFrom\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayFrom"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"dayFrom\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"dayFrom\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"dayFrom\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"dayFrom\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"dayFrom\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dayFrom\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayFrom"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dayFrom\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"dayFrom\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayFrom",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"dayFrom\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayFrom"
+        ]
+      },
+      {
+        "description": "verify column \"dayFrom\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayFrom",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.OperatingHours.dayTo",
+    "label": "Add column dayTo to OperatingHours",
+    "summary": "Adds column dayTo to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"dayTo\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayTo"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"dayTo\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"dayTo\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"dayTo\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"dayTo\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"dayTo\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dayTo\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayTo"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"dayTo\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"dayTo\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayTo",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"dayTo\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayTo"
+        ]
+      },
+      {
+        "description": "verify column \"dayTo\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "dayTo",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.OperatingHours.fromHour",
+    "label": "Add column fromHour to OperatingHours",
+    "summary": "Adds column fromHour to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"fromHour\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromHour"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"fromHour\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"fromHour\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"fromHour\" int4 DEFAULT (0) NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"fromHour\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"fromHour\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"fromHour\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromHour"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"fromHour\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"fromHour\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromHour",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"fromHour\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromHour"
+        ]
+      },
+      {
+        "description": "verify column \"fromHour\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromHour",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.OperatingHours.fromPeriod",
+    "label": "Add column fromPeriod to OperatingHours",
+    "summary": "Adds column fromPeriod to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"fromPeriod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromPeriod"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"fromPeriod\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"fromPeriod\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"fromPeriod\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"fromPeriod\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"fromPeriod\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"fromPeriod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromPeriod"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"fromPeriod\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"fromPeriod\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromPeriod",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"fromPeriod\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromPeriod"
+        ]
+      },
+      {
+        "description": "verify column \"fromPeriod\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "fromPeriod",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.OperatingHours.toHour",
+    "label": "Add column toHour to OperatingHours",
+    "summary": "Adds column toHour to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"toHour\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toHour"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"toHour\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"toHour\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"toHour\" int4 DEFAULT (0) NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"toHour\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"toHour\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"toHour\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toHour"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"toHour\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"toHour\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toHour",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"toHour\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toHour"
+        ]
+      },
+      {
+        "description": "verify column \"toHour\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toHour",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.OperatingHours.toPeriod",
+    "label": "Add column toPeriod to OperatingHours",
+    "summary": "Adds column toPeriod to table OperatingHours",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "OperatingHours"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"toPeriod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toPeriod"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"toPeriod\" on \"OperatingHours\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"toPeriod\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ADD COLUMN \"toPeriod\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"toPeriod\"",
+        "sql": "ALTER TABLE \"public\".\"OperatingHours\" ALTER COLUMN \"toPeriod\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"toPeriod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toPeriod"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"toPeriod\" on \"OperatingHours\""
+        }
+      },
+      {
+        "description": "verify column \"toPeriod\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toPeriod",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"toPeriod\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toPeriod"
+        ]
+      },
+      {
+        "description": "verify column \"toPeriod\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "OperatingHours",
+          "toPeriod",
+          "text"
+        ]
+      }
+    ]
+  }
+]

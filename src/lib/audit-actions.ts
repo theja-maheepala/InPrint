@@ -1,0 +1,43 @@
+export const AUDIT_ACTIONS = [
+  "USER_LOGIN",
+  "USER_LOGOUT",
+  "USER_CREATED",
+  "USER_UPDATED",
+  "USER_PASSWORD_CHANGED",
+  "ADMIN_SETUP",
+  "MATERIAL_CREATED",
+  "MATERIAL_UPDATED",
+  "MATERIAL_STOCK_RECEIVED",
+  "MATERIAL_CSV_IMPORTED",
+  "WAREHOUSE_CREATED",
+  "OPERATING_HOURS_CREATED",
+  "MANUFACTURING_ORDER_CREATED",
+  "MANUFACTURING_ORDER_UPDATED",
+  "MANUFACTURING_ORDER_DELETED",
+  "ROLE_CREATED",
+  "ROLE_UPDATED",
+  "ROLE_DELETED",
+] as const;
+
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+
+export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
+  USER_LOGIN: "User signed in",
+  USER_LOGOUT: "User signed out",
+  USER_CREATED: "User created",
+  USER_UPDATED: "User updated",
+  USER_PASSWORD_CHANGED: "Password changed",
+  ADMIN_SETUP: "Admin setup",
+  MATERIAL_CREATED: "Material created",
+  MATERIAL_UPDATED: "Material updated",
+  MATERIAL_STOCK_RECEIVED: "Stock received",
+  MATERIAL_CSV_IMPORTED: "Materials imported from CSV",
+  WAREHOUSE_CREATED: "Warehouse created",
+  OPERATING_HOURS_CREATED: "Operating hours created",
+  MANUFACTURING_ORDER_CREATED: "Manufacturing order created",
+  MANUFACTURING_ORDER_UPDATED: "Manufacturing order updated",
+  MANUFACTURING_ORDER_DELETED: "Manufacturing order deleted",
+  ROLE_CREATED: "Role created",
+  ROLE_UPDATED: "Role updated",
+  ROLE_DELETED: "Role deleted",
+};
