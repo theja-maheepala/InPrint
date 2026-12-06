@@ -1,0 +1,192 @@
+// use prisma-8
+
+model ProductCategory {
+  id           Int       @id @default(autoincrement())
+  categoryName String
+  products     Product[]
+}
+
+model UnitOfMeasure {
+  id       Int       @id @default(autoincrement())
+  uomName  String
+  uomCode  String
+  products Product[]
+  bomLines BomLine[]
+}
+
+model Product {
+  id                 Int                  @id @default(autoincrement())
+  productName        String
+  productSku         String               @unique
+  productType        String
+  category           ProductCategory?     @relation(fields: [categoryId], references: [id])
+  categoryId         Int?
+  uom                UnitOfMeasure        @relation(fields: [uomId], references: [id])
+  uomId              Int
+  salesPrice         Decimal              @default(0)
+  cost               Decimal              @default(0)
+  barcode            String?
+  productTaxes       ProductTax[]
+  bomHeaders         BomHeader[]
+  bomLines           BomLine[]
+  routingHeaders     RoutingHeader[]
+  manufacturingOrders ManufacturingOrder[]
+  moMaterialLines    MoMaterialLine[]
+  stockMoveLines     StockMoveLine[]
+}
+
+model Tax {
+  id           Int          @id @default(autoincrement())
+  taxName      String
+  taxRate      Decimal
+  taxType      String
+  productTaxes ProductTax[]
+}
+
+model ProductTax {
+  id        Int     @id @default(autoincrement())
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  tax       Tax     @relation(fields: [taxId], references: [id])
+  taxId     Int
+}
+
+model Warehouse {
+  id            Int             @id @default(autoincrement())
+  warehouseName String
+  locations     StockLocation[]
+}
+
+model StockLocation {
+  id            Int             @id @default(autoincrement())
+  warehouse     Warehouse       @relation(fields: [warehouseId], references: [id])
+  warehouseId   Int
+  locationName  String
+  outgoingLines StockMoveLine[] @relation("SourceLocation")
+  incomingLines StockMoveLine[] @relation("DestinationLocation")
+}
+
+model StockMove {
+  id           Int             @id @default(autoincrement())
+  referenceNo  String
+  movementType String
+  status       String          @default("Draft")
+  lines        StockMoveLine[]
+}
+
+model StockMoveLine {
+  id                    Int           @id @default(autoincrement())
+  stockMove             StockMove     @relation(fields: [stockMoveId], references: [id])
+  stockMoveId           Int
+  product               Product       @relation(fields: [productId], references: [id])
+  productId             Int
+  sourceLocation        StockLocation @relation("SourceLocation", fields: [sourceLocationId], references: [id])
+  sourceLocationId      Int
+  destinationLocation   StockLocation @relation("DestinationLocation", fields: [destinationLocationId], references: [id])
+  destinationLocationId Int
+  quantity              Decimal
+}
+
+model BomHeader {
+  id                 Int                  @id @default(autoincrement())
+  finishedProduct    Product              @relation(fields: [finishedProductId], references: [id])
+  finishedProductId  Int
+  bomReference       String
+  productionQuantity Decimal              @default(1)
+  version            String
+  status             String               @default("Draft")
+  lines              BomLine[]
+  manufacturingOrders ManufacturingOrder[]
+}
+
+model BomLine {
+  id                 Int              @id @default(autoincrement())
+  bom                BomHeader        @relation(fields: [bomId], references: [id])
+  bomId              Int
+  componentProduct   Product          @relation(fields: [componentProductId], references: [id])
+  componentProductId Int
+  quantity           Decimal
+  uom                UnitOfMeasure    @relation(fields: [uomId], references: [id])
+  uomId              Int
+  moMaterialLines    MoMaterialLine[]
+}
+
+model RoutingHeader {
+  id                  Int                  @id @default(autoincrement())
+  finishedProduct     Product              @relation(fields: [finishedProductId], references: [id])
+  finishedProductId   Int
+  routingReference    String
+  version             String
+  status              String               @default("Draft")
+  operations          RoutingOperation[]
+  manufacturingOrders ManufacturingOrder[]
+}
+
+model WorkCenter {
+  id             Int                @id @default(autoincrement())
+  workCenterName String
+  costPerHour    Decimal            @default(0)
+  operations     RoutingOperation[]
+  moOperations   MoOperationLine[]
+}
+
+model RoutingOperation {
+  id               Int               @id @default(autoincrement())
+  routing          RoutingHeader     @relation(fields: [routingId], references: [id])
+  routingId        Int
+  workCenter       WorkCenter        @relation(fields: [workCenterId], references: [id])
+  workCenterId     Int
+  operationName    String
+  sequence         Int
+  expectedDuration Decimal           @default(0)
+  moOperationLines MoOperationLine[]
+}
+
+model ManufacturingOrder {
+  id                Int               @id @default(autoincrement())
+  moNumber          String            @unique
+  finishedProduct   Product           @relation(fields: [finishedProductId], references: [id])
+  finishedProductId Int
+  bom               BomHeader         @relation(fields: [bomId], references: [id])
+  bomId             Int
+  routing           RoutingHeader     @relation(fields: [routingId], references: [id])
+  routingId         Int
+  plannedQuantity   Decimal
+  status            String            @default("Draft")
+  materialLines     MoMaterialLine[]
+  operationLines    MoOperationLine[]
+  productions       MoProduction[]
+}
+
+model MoMaterialLine {
+  id               Int                @id @default(autoincrement())
+  mo               ManufacturingOrder @relation(fields: [moId], references: [id])
+  moId             Int
+  bomLine          BomLine            @relation(fields: [bomLineId], references: [id])
+  bomLineId        Int
+  product          Product            @relation(fields: [productId], references: [id])
+  productId        Int
+  requiredQuantity Decimal
+  consumedQuantity Decimal            @default(0)
+}
+
+model MoOperationLine {
+  id              Int                @id @default(autoincrement())
+  mo              ManufacturingOrder @relation(fields: [moId], references: [id])
+  moId            Int
+  operation       RoutingOperation   @relation(fields: [operationId], references: [id])
+  operationId     Int
+  workCenter      WorkCenter         @relation(fields: [workCenterId], references: [id])
+  workCenterId    Int
+  plannedDuration Decimal            @default(0)
+  actualDuration  Decimal            @default(0)
+  status          String             @default("Pending")
+}
+
+model MoProduction {
+  id               Int                @id @default(autoincrement())
+  mo               ManufacturingOrder @relation(fields: [moId], references: [id])
+  moId             Int
+  quantityProduced Decimal            @default(0)
+  quantityRejected Decimal            @default(0)
+}

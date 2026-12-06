@@ -1,0 +1,3670 @@
+[
+  {
+    "id": "dropTable.Post",
+    "label": "Drop table \"Post\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Post"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Post\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Post\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"Post\"",
+        "sql": "DROP TABLE \"public\".\"Post\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Post\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Post\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.User",
+    "label": "Drop table \"User\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"User\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"User\"",
+        "sql": "DROP TABLE \"public\".\"User\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"User\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.BomHeader",
+    "label": "Create table \"BomHeader\"",
+    "summary": "Creates table \"BomHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "BomHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"BomHeader\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomHeader\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"BomHeader\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"BomHeader\"",
+        "sql": "CREATE TABLE \"public\".\"BomHeader\" (\n  \"bomReference\" text NOT NULL,\n  \"finishedProductId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"productionQuantity\" numeric DEFAULT '1'::numeric NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  \"version\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"BomHeader\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"BomHeader\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"BomHeader\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.BomLine",
+    "label": "Create table \"BomLine\"",
+    "summary": "Creates table \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"BomLine\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"BomLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"BomLine\"",
+        "sql": "CREATE TABLE \"public\".\"BomLine\" (\n  \"bomId\" int4 NOT NULL,\n  \"componentProductId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"uomId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"BomLine\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"BomLine\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ManufacturingOrder",
+    "label": "Create table \"ManufacturingOrder\"",
+    "summary": "Creates table \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ManufacturingOrder\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ManufacturingOrder\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ManufacturingOrder\"",
+        "sql": "CREATE TABLE \"public\".\"ManufacturingOrder\" (\n  \"bomId\" int4 NOT NULL,\n  \"finishedProductId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"moNumber\" text NOT NULL,\n  \"plannedQuantity\" numeric NOT NULL,\n  \"routingId\" int4 NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ManufacturingOrder\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ManufacturingOrder\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.MoMaterialLine",
+    "label": "Create table \"MoMaterialLine\"",
+    "summary": "Creates table \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"MoMaterialLine\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"MoMaterialLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"MoMaterialLine\"",
+        "sql": "CREATE TABLE \"public\".\"MoMaterialLine\" (\n  \"bomLineId\" int4 NOT NULL,\n  \"consumedQuantity\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"moId\" int4 NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"requiredQuantity\" numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"MoMaterialLine\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"MoMaterialLine\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.MoOperationLine",
+    "label": "Create table \"MoOperationLine\"",
+    "summary": "Creates table \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"MoOperationLine\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"MoOperationLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"MoOperationLine\"",
+        "sql": "CREATE TABLE \"public\".\"MoOperationLine\" (\n  \"actualDuration\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"moId\" int4 NOT NULL,\n  \"operationId\" int4 NOT NULL,\n  \"plannedDuration\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"status\" text DEFAULT 'Pending' NOT NULL,\n  \"workCenterId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"MoOperationLine\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"MoOperationLine\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.MoProduction",
+    "label": "Create table \"MoProduction\"",
+    "summary": "Creates table \"MoProduction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "MoProduction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"MoProduction\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoProduction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"MoProduction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"MoProduction\"",
+        "sql": "CREATE TABLE \"public\".\"MoProduction\" (\n  \"id\" SERIAL NOT NULL,\n  \"moId\" int4 NOT NULL,\n  \"quantityProduced\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"quantityRejected\" numeric DEFAULT '0'::numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"MoProduction\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"MoProduction\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"MoProduction\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Product",
+    "label": "Create table \"Product\"",
+    "summary": "Creates table \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Product\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Product\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Product\"",
+        "sql": "CREATE TABLE \"public\".\"Product\" (\n  \"barcode\" text,\n  \"categoryId\" int4,\n  \"cost\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"productName\" text NOT NULL,\n  \"productSku\" text NOT NULL,\n  \"productType\" text NOT NULL,\n  \"salesPrice\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"uomId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Product\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Product\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Product\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ProductCategory",
+    "label": "Create table \"ProductCategory\"",
+    "summary": "Creates table \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ProductCategory\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProductCategory\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ProductCategory\"",
+        "sql": "CREATE TABLE \"public\".\"ProductCategory\" (\n  \"categoryName\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ProductCategory\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ProductCategory\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ProductCategory\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ProductTax",
+    "label": "Create table \"ProductTax\"",
+    "summary": "Creates table \"ProductTax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ProductTax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ProductTax\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ProductTax\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ProductTax\"",
+        "sql": "CREATE TABLE \"public\".\"ProductTax\" (\n  \"id\" SERIAL NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"taxId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ProductTax\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ProductTax\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RoutingHeader",
+    "label": "Create table \"RoutingHeader\"",
+    "summary": "Creates table \"RoutingHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RoutingHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RoutingHeader\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingHeader\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RoutingHeader\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RoutingHeader\"",
+        "sql": "CREATE TABLE \"public\".\"RoutingHeader\" (\n  \"finishedProductId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"routingReference\" text NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  \"version\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RoutingHeader\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingHeader\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RoutingHeader\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RoutingOperation",
+    "label": "Create table \"RoutingOperation\"",
+    "summary": "Creates table \"RoutingOperation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RoutingOperation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RoutingOperation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RoutingOperation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RoutingOperation\"",
+        "sql": "CREATE TABLE \"public\".\"RoutingOperation\" (\n  \"expectedDuration\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"operationName\" text NOT NULL,\n  \"routingId\" int4 NOT NULL,\n  \"sequence\" int4 NOT NULL,\n  \"workCenterId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RoutingOperation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RoutingOperation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.StockLocation",
+    "label": "Create table \"StockLocation\"",
+    "summary": "Creates table \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"StockLocation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockLocation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"StockLocation\"",
+        "sql": "CREATE TABLE \"public\".\"StockLocation\" (\n  \"id\" SERIAL NOT NULL,\n  \"locationName\" text NOT NULL,\n  \"warehouseId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"StockLocation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"StockLocation\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"StockLocation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.StockMove",
+    "label": "Create table \"StockMove\"",
+    "summary": "Creates table \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"StockMove\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMove\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"StockMove\"",
+        "sql": "CREATE TABLE \"public\".\"StockMove\" (\n  \"id\" SERIAL NOT NULL,\n  \"movementType\" text NOT NULL,\n  \"referenceNo\" text NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"StockMove\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMove\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"StockMove\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.StockMoveLine",
+    "label": "Create table \"StockMoveLine\"",
+    "summary": "Creates table \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"StockMoveLine\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"StockMoveLine\"",
+        "sql": "CREATE TABLE \"public\".\"StockMoveLine\" (\n  \"destinationLocationId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"sourceLocationId\" int4 NOT NULL,\n  \"stockMoveId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"StockMoveLine\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"StockMoveLine\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Tax",
+    "label": "Create table \"Tax\"",
+    "summary": "Creates table \"Tax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Tax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Tax\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Tax\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Tax\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Tax\"",
+        "sql": "CREATE TABLE \"public\".\"Tax\" (\n  \"id\" SERIAL NOT NULL,\n  \"taxName\" text NOT NULL,\n  \"taxRate\" numeric NOT NULL,\n  \"taxType\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Tax\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Tax\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Tax\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.UnitOfMeasure",
+    "label": "Create table \"UnitOfMeasure\"",
+    "summary": "Creates table \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"UnitOfMeasure\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UnitOfMeasure\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"UnitOfMeasure\"",
+        "sql": "CREATE TABLE \"public\".\"UnitOfMeasure\" (\n  \"id\" SERIAL NOT NULL,\n  \"uomCode\" text NOT NULL,\n  \"uomName\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"UnitOfMeasure\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"UnitOfMeasure\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"UnitOfMeasure\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Warehouse",
+    "label": "Create table \"Warehouse\"",
+    "summary": "Creates table \"Warehouse\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Warehouse"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Warehouse\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Warehouse\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Warehouse\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Warehouse\"",
+        "sql": "CREATE TABLE \"public\".\"Warehouse\" (\n  \"id\" SERIAL NOT NULL,\n  \"warehouseName\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Warehouse\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Warehouse\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Warehouse\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.WorkCenter",
+    "label": "Create table \"WorkCenter\"",
+    "summary": "Creates table \"WorkCenter\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "WorkCenter"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"WorkCenter\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"WorkCenter\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"WorkCenter\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"WorkCenter\"",
+        "sql": "CREATE TABLE \"public\".\"WorkCenter\" (\n  \"costPerHour\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"workCenterName\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"WorkCenter\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"WorkCenter\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"WorkCenter\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.ManufacturingOrder.ManufacturingOrder_moNumber_key",
+    "label": "Add unique constraint on \"ManufacturingOrder\" (moNumber)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ManufacturingOrder_moNumber_key",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ManufacturingOrder_moNumber_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_moNumber_key",
+          "public",
+          "\"public\".\"ManufacturingOrder\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ManufacturingOrder_moNumber_key\" on \"ManufacturingOrder\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ManufacturingOrder_moNumber_key\"",
+        "sql": "ALTER TABLE \"public\".\"ManufacturingOrder\" ADD CONSTRAINT \"ManufacturingOrder_moNumber_key\" UNIQUE (\"moNumber\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ManufacturingOrder_moNumber_key\" exists on (moNumber)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_moNumber_key",
+          "public",
+          "\"public\".\"ManufacturingOrder\"",
+          "u",
+          "[\"moNumber\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Product.Product_productSku_key",
+    "label": "Add unique constraint on \"Product\" (productSku)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Product_productSku_key",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Product_productSku_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Product_productSku_key",
+          "public",
+          "\"public\".\"Product\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Product_productSku_key\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Product_productSku_key\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD CONSTRAINT \"Product_productSku_key\" UNIQUE (\"productSku\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Product_productSku_key\" exists on (productSku)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Product_productSku_key",
+          "public",
+          "\"public\".\"Product\"",
+          "u",
+          "[\"productSku\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.BomHeader.BomHeader_finishedProductId_idx_7c3c7266",
+    "label": "Create index \"BomHeader_finishedProductId_idx_7c3c7266\" on \"BomHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "BomHeader_finishedProductId_idx_7c3c7266",
+        "table": "BomHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"BomHeader_finishedProductId_idx_7c3c7266\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomHeader_finishedProductId_idx_7c3c7266\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"BomHeader_finishedProductId_idx_7c3c7266\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"BomHeader_finishedProductId_idx_7c3c7266\"",
+        "sql": "CREATE INDEX \"BomHeader_finishedProductId_idx_7c3c7266\" ON \"public\".\"BomHeader\" (\"finishedProductId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"BomHeader_finishedProductId_idx_7c3c7266\" exists on \"BomHeader\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"BomHeader_finishedProductId_idx_7c3c7266\"",
+          "i",
+          "I",
+          "\"public\".\"BomHeader\"",
+          "btree",
+          "[\"finishedProductId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.BomLine.BomLine_bomId_idx_7a62fe8b",
+    "label": "Create index \"BomLine_bomId_idx_7a62fe8b\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "BomLine_bomId_idx_7a62fe8b",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"BomLine_bomId_idx_7a62fe8b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_bomId_idx_7a62fe8b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"BomLine_bomId_idx_7a62fe8b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"BomLine_bomId_idx_7a62fe8b\"",
+        "sql": "CREATE INDEX \"BomLine_bomId_idx_7a62fe8b\" ON \"public\".\"BomLine\" (\"bomId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"BomLine_bomId_idx_7a62fe8b\" exists on \"BomLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_bomId_idx_7a62fe8b\"",
+          "i",
+          "I",
+          "\"public\".\"BomLine\"",
+          "btree",
+          "[\"bomId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.BomLine.BomLine_componentProductId_idx_fae5b33f",
+    "label": "Create index \"BomLine_componentProductId_idx_fae5b33f\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "BomLine_componentProductId_idx_fae5b33f",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"BomLine_componentProductId_idx_fae5b33f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_componentProductId_idx_fae5b33f\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"BomLine_componentProductId_idx_fae5b33f\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"BomLine_componentProductId_idx_fae5b33f\"",
+        "sql": "CREATE INDEX \"BomLine_componentProductId_idx_fae5b33f\" ON \"public\".\"BomLine\" (\"componentProductId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"BomLine_componentProductId_idx_fae5b33f\" exists on \"BomLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_componentProductId_idx_fae5b33f\"",
+          "i",
+          "I",
+          "\"public\".\"BomLine\"",
+          "btree",
+          "[\"componentProductId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.BomLine.BomLine_uomId_idx_46afba66",
+    "label": "Create index \"BomLine_uomId_idx_46afba66\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "BomLine_uomId_idx_46afba66",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"BomLine_uomId_idx_46afba66\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_uomId_idx_46afba66\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"BomLine_uomId_idx_46afba66\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"BomLine_uomId_idx_46afba66\"",
+        "sql": "CREATE INDEX \"BomLine_uomId_idx_46afba66\" ON \"public\".\"BomLine\" (\"uomId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"BomLine_uomId_idx_46afba66\" exists on \"BomLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"BomLine_uomId_idx_46afba66\"",
+          "i",
+          "I",
+          "\"public\".\"BomLine\"",
+          "btree",
+          "[\"uomId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ManufacturingOrder.ManufacturingOrder_bomId_idx_7a62fe8b",
+    "label": "Create index \"ManufacturingOrder_bomId_idx_7a62fe8b\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ManufacturingOrder_bomId_idx_7a62fe8b",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ManufacturingOrder_bomId_idx_7a62fe8b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_bomId_idx_7a62fe8b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ManufacturingOrder_bomId_idx_7a62fe8b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ManufacturingOrder_bomId_idx_7a62fe8b\"",
+        "sql": "CREATE INDEX \"ManufacturingOrder_bomId_idx_7a62fe8b\" ON \"public\".\"ManufacturingOrder\" (\"bomId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ManufacturingOrder_bomId_idx_7a62fe8b\" exists on \"ManufacturingOrder\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_bomId_idx_7a62fe8b\"",
+          "i",
+          "I",
+          "\"public\".\"ManufacturingOrder\"",
+          "btree",
+          "[\"bomId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ManufacturingOrder.ManufacturingOrder_finishedProductId_idx_7c3c7266",
+    "label": "Create index \"ManufacturingOrder_finishedProductId_idx_7c3c7266\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ManufacturingOrder_finishedProductId_idx_7c3c7266",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ManufacturingOrder_finishedProductId_idx_7c3c7266\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_finishedProductId_idx_7c3c7266\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ManufacturingOrder_finishedProductId_idx_7c3c7266\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ManufacturingOrder_finishedProductId_idx_7c3c7266\"",
+        "sql": "CREATE INDEX \"ManufacturingOrder_finishedProductId_idx_7c3c7266\" ON \"public\".\"ManufacturingOrder\" (\"finishedProductId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ManufacturingOrder_finishedProductId_idx_7c3c7266\" exists on \"ManufacturingOrder\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_finishedProductId_idx_7c3c7266\"",
+          "i",
+          "I",
+          "\"public\".\"ManufacturingOrder\"",
+          "btree",
+          "[\"finishedProductId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ManufacturingOrder.ManufacturingOrder_routingId_idx_6f315794",
+    "label": "Create index \"ManufacturingOrder_routingId_idx_6f315794\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ManufacturingOrder_routingId_idx_6f315794",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ManufacturingOrder_routingId_idx_6f315794\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_routingId_idx_6f315794\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ManufacturingOrder_routingId_idx_6f315794\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ManufacturingOrder_routingId_idx_6f315794\"",
+        "sql": "CREATE INDEX \"ManufacturingOrder_routingId_idx_6f315794\" ON \"public\".\"ManufacturingOrder\" (\"routingId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ManufacturingOrder_routingId_idx_6f315794\" exists on \"ManufacturingOrder\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ManufacturingOrder_routingId_idx_6f315794\"",
+          "i",
+          "I",
+          "\"public\".\"ManufacturingOrder\"",
+          "btree",
+          "[\"routingId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoMaterialLine.MoMaterialLine_bomLineId_idx_d61be5f6",
+    "label": "Create index \"MoMaterialLine_bomLineId_idx_d61be5f6\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoMaterialLine_bomLineId_idx_d61be5f6",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoMaterialLine_bomLineId_idx_d61be5f6\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_bomLineId_idx_d61be5f6\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoMaterialLine_bomLineId_idx_d61be5f6\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoMaterialLine_bomLineId_idx_d61be5f6\"",
+        "sql": "CREATE INDEX \"MoMaterialLine_bomLineId_idx_d61be5f6\" ON \"public\".\"MoMaterialLine\" (\"bomLineId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoMaterialLine_bomLineId_idx_d61be5f6\" exists on \"MoMaterialLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_bomLineId_idx_d61be5f6\"",
+          "i",
+          "I",
+          "\"public\".\"MoMaterialLine\"",
+          "btree",
+          "[\"bomLineId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoMaterialLine.MoMaterialLine_moId_idx_e2dbe32c",
+    "label": "Create index \"MoMaterialLine_moId_idx_e2dbe32c\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoMaterialLine_moId_idx_e2dbe32c",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoMaterialLine_moId_idx_e2dbe32c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_moId_idx_e2dbe32c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoMaterialLine_moId_idx_e2dbe32c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoMaterialLine_moId_idx_e2dbe32c\"",
+        "sql": "CREATE INDEX \"MoMaterialLine_moId_idx_e2dbe32c\" ON \"public\".\"MoMaterialLine\" (\"moId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoMaterialLine_moId_idx_e2dbe32c\" exists on \"MoMaterialLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_moId_idx_e2dbe32c\"",
+          "i",
+          "I",
+          "\"public\".\"MoMaterialLine\"",
+          "btree",
+          "[\"moId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoMaterialLine.MoMaterialLine_productId_idx_5858600a",
+    "label": "Create index \"MoMaterialLine_productId_idx_5858600a\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoMaterialLine_productId_idx_5858600a",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoMaterialLine_productId_idx_5858600a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_productId_idx_5858600a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoMaterialLine_productId_idx_5858600a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoMaterialLine_productId_idx_5858600a\"",
+        "sql": "CREATE INDEX \"MoMaterialLine_productId_idx_5858600a\" ON \"public\".\"MoMaterialLine\" (\"productId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoMaterialLine_productId_idx_5858600a\" exists on \"MoMaterialLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoMaterialLine_productId_idx_5858600a\"",
+          "i",
+          "I",
+          "\"public\".\"MoMaterialLine\"",
+          "btree",
+          "[\"productId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoOperationLine.MoOperationLine_moId_idx_e2dbe32c",
+    "label": "Create index \"MoOperationLine_moId_idx_e2dbe32c\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoOperationLine_moId_idx_e2dbe32c",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoOperationLine_moId_idx_e2dbe32c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_moId_idx_e2dbe32c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoOperationLine_moId_idx_e2dbe32c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoOperationLine_moId_idx_e2dbe32c\"",
+        "sql": "CREATE INDEX \"MoOperationLine_moId_idx_e2dbe32c\" ON \"public\".\"MoOperationLine\" (\"moId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoOperationLine_moId_idx_e2dbe32c\" exists on \"MoOperationLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_moId_idx_e2dbe32c\"",
+          "i",
+          "I",
+          "\"public\".\"MoOperationLine\"",
+          "btree",
+          "[\"moId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoOperationLine.MoOperationLine_operationId_idx_b7fd3ea8",
+    "label": "Create index \"MoOperationLine_operationId_idx_b7fd3ea8\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoOperationLine_operationId_idx_b7fd3ea8",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoOperationLine_operationId_idx_b7fd3ea8\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_operationId_idx_b7fd3ea8\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoOperationLine_operationId_idx_b7fd3ea8\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoOperationLine_operationId_idx_b7fd3ea8\"",
+        "sql": "CREATE INDEX \"MoOperationLine_operationId_idx_b7fd3ea8\" ON \"public\".\"MoOperationLine\" (\"operationId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoOperationLine_operationId_idx_b7fd3ea8\" exists on \"MoOperationLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_operationId_idx_b7fd3ea8\"",
+          "i",
+          "I",
+          "\"public\".\"MoOperationLine\"",
+          "btree",
+          "[\"operationId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoOperationLine.MoOperationLine_workCenterId_idx_7cbded2d",
+    "label": "Create index \"MoOperationLine_workCenterId_idx_7cbded2d\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoOperationLine_workCenterId_idx_7cbded2d",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoOperationLine_workCenterId_idx_7cbded2d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_workCenterId_idx_7cbded2d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoOperationLine_workCenterId_idx_7cbded2d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoOperationLine_workCenterId_idx_7cbded2d\"",
+        "sql": "CREATE INDEX \"MoOperationLine_workCenterId_idx_7cbded2d\" ON \"public\".\"MoOperationLine\" (\"workCenterId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoOperationLine_workCenterId_idx_7cbded2d\" exists on \"MoOperationLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoOperationLine_workCenterId_idx_7cbded2d\"",
+          "i",
+          "I",
+          "\"public\".\"MoOperationLine\"",
+          "btree",
+          "[\"workCenterId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.MoProduction.MoProduction_moId_idx_e2dbe32c",
+    "label": "Create index \"MoProduction_moId_idx_e2dbe32c\" on \"MoProduction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "MoProduction_moId_idx_e2dbe32c",
+        "table": "MoProduction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"MoProduction_moId_idx_e2dbe32c\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"MoProduction_moId_idx_e2dbe32c\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"MoProduction_moId_idx_e2dbe32c\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"MoProduction_moId_idx_e2dbe32c\"",
+        "sql": "CREATE INDEX \"MoProduction_moId_idx_e2dbe32c\" ON \"public\".\"MoProduction\" (\"moId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"MoProduction_moId_idx_e2dbe32c\" exists on \"MoProduction\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"MoProduction_moId_idx_e2dbe32c\"",
+          "i",
+          "I",
+          "\"public\".\"MoProduction\"",
+          "btree",
+          "[\"moId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Product.Product_categoryId_idx_15c304f2",
+    "label": "Create index \"Product_categoryId_idx_15c304f2\" on \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Product_categoryId_idx_15c304f2",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Product_categoryId_idx_15c304f2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Product_categoryId_idx_15c304f2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Product_categoryId_idx_15c304f2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Product_categoryId_idx_15c304f2\"",
+        "sql": "CREATE INDEX \"Product_categoryId_idx_15c304f2\" ON \"public\".\"Product\" (\"categoryId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Product_categoryId_idx_15c304f2\" exists on \"Product\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Product_categoryId_idx_15c304f2\"",
+          "i",
+          "I",
+          "\"public\".\"Product\"",
+          "btree",
+          "[\"categoryId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Product.Product_uomId_idx_46afba66",
+    "label": "Create index \"Product_uomId_idx_46afba66\" on \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Product_uomId_idx_46afba66",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Product_uomId_idx_46afba66\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Product_uomId_idx_46afba66\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Product_uomId_idx_46afba66\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Product_uomId_idx_46afba66\"",
+        "sql": "CREATE INDEX \"Product_uomId_idx_46afba66\" ON \"public\".\"Product\" (\"uomId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Product_uomId_idx_46afba66\" exists on \"Product\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Product_uomId_idx_46afba66\"",
+          "i",
+          "I",
+          "\"public\".\"Product\"",
+          "btree",
+          "[\"uomId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProductTax.ProductTax_productId_idx_5858600a",
+    "label": "Create index \"ProductTax_productId_idx_5858600a\" on \"ProductTax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProductTax_productId_idx_5858600a",
+        "table": "ProductTax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProductTax_productId_idx_5858600a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax_productId_idx_5858600a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProductTax_productId_idx_5858600a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProductTax_productId_idx_5858600a\"",
+        "sql": "CREATE INDEX \"ProductTax_productId_idx_5858600a\" ON \"public\".\"ProductTax\" (\"productId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProductTax_productId_idx_5858600a\" exists on \"ProductTax\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax_productId_idx_5858600a\"",
+          "i",
+          "I",
+          "\"public\".\"ProductTax\"",
+          "btree",
+          "[\"productId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.ProductTax.ProductTax_taxId_idx_c4d51a67",
+    "label": "Create index \"ProductTax_taxId_idx_c4d51a67\" on \"ProductTax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "ProductTax_taxId_idx_c4d51a67",
+        "table": "ProductTax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"ProductTax_taxId_idx_c4d51a67\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax_taxId_idx_c4d51a67\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"ProductTax_taxId_idx_c4d51a67\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"ProductTax_taxId_idx_c4d51a67\"",
+        "sql": "CREATE INDEX \"ProductTax_taxId_idx_c4d51a67\" ON \"public\".\"ProductTax\" (\"taxId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"ProductTax_taxId_idx_c4d51a67\" exists on \"ProductTax\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"ProductTax_taxId_idx_c4d51a67\"",
+          "i",
+          "I",
+          "\"public\".\"ProductTax\"",
+          "btree",
+          "[\"taxId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RoutingHeader.RoutingHeader_finishedProductId_idx_7c3c7266",
+    "label": "Create index \"RoutingHeader_finishedProductId_idx_7c3c7266\" on \"RoutingHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RoutingHeader_finishedProductId_idx_7c3c7266",
+        "table": "RoutingHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RoutingHeader_finishedProductId_idx_7c3c7266\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingHeader_finishedProductId_idx_7c3c7266\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RoutingHeader_finishedProductId_idx_7c3c7266\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RoutingHeader_finishedProductId_idx_7c3c7266\"",
+        "sql": "CREATE INDEX \"RoutingHeader_finishedProductId_idx_7c3c7266\" ON \"public\".\"RoutingHeader\" (\"finishedProductId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RoutingHeader_finishedProductId_idx_7c3c7266\" exists on \"RoutingHeader\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingHeader_finishedProductId_idx_7c3c7266\"",
+          "i",
+          "I",
+          "\"public\".\"RoutingHeader\"",
+          "btree",
+          "[\"finishedProductId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RoutingOperation.RoutingOperation_routingId_idx_6f315794",
+    "label": "Create index \"RoutingOperation_routingId_idx_6f315794\" on \"RoutingOperation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RoutingOperation_routingId_idx_6f315794",
+        "table": "RoutingOperation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RoutingOperation_routingId_idx_6f315794\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation_routingId_idx_6f315794\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RoutingOperation_routingId_idx_6f315794\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RoutingOperation_routingId_idx_6f315794\"",
+        "sql": "CREATE INDEX \"RoutingOperation_routingId_idx_6f315794\" ON \"public\".\"RoutingOperation\" (\"routingId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RoutingOperation_routingId_idx_6f315794\" exists on \"RoutingOperation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation_routingId_idx_6f315794\"",
+          "i",
+          "I",
+          "\"public\".\"RoutingOperation\"",
+          "btree",
+          "[\"routingId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.RoutingOperation.RoutingOperation_workCenterId_idx_7cbded2d",
+    "label": "Create index \"RoutingOperation_workCenterId_idx_7cbded2d\" on \"RoutingOperation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RoutingOperation_workCenterId_idx_7cbded2d",
+        "table": "RoutingOperation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RoutingOperation_workCenterId_idx_7cbded2d\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation_workCenterId_idx_7cbded2d\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RoutingOperation_workCenterId_idx_7cbded2d\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RoutingOperation_workCenterId_idx_7cbded2d\"",
+        "sql": "CREATE INDEX \"RoutingOperation_workCenterId_idx_7cbded2d\" ON \"public\".\"RoutingOperation\" (\"workCenterId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RoutingOperation_workCenterId_idx_7cbded2d\" exists on \"RoutingOperation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RoutingOperation_workCenterId_idx_7cbded2d\"",
+          "i",
+          "I",
+          "\"public\".\"RoutingOperation\"",
+          "btree",
+          "[\"workCenterId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StockLocation.StockLocation_warehouseId_idx_8ff93e70",
+    "label": "Create index \"StockLocation_warehouseId_idx_8ff93e70\" on \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StockLocation_warehouseId_idx_8ff93e70",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StockLocation_warehouseId_idx_8ff93e70\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockLocation_warehouseId_idx_8ff93e70\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StockLocation_warehouseId_idx_8ff93e70\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StockLocation_warehouseId_idx_8ff93e70\"",
+        "sql": "CREATE INDEX \"StockLocation_warehouseId_idx_8ff93e70\" ON \"public\".\"StockLocation\" (\"warehouseId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StockLocation_warehouseId_idx_8ff93e70\" exists on \"StockLocation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StockLocation_warehouseId_idx_8ff93e70\"",
+          "i",
+          "I",
+          "\"public\".\"StockLocation\"",
+          "btree",
+          "[\"warehouseId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StockMoveLine.StockMoveLine_destinationLocationId_idx_307b052b",
+    "label": "Create index \"StockMoveLine_destinationLocationId_idx_307b052b\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StockMoveLine_destinationLocationId_idx_307b052b",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StockMoveLine_destinationLocationId_idx_307b052b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_destinationLocationId_idx_307b052b\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StockMoveLine_destinationLocationId_idx_307b052b\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StockMoveLine_destinationLocationId_idx_307b052b\"",
+        "sql": "CREATE INDEX \"StockMoveLine_destinationLocationId_idx_307b052b\" ON \"public\".\"StockMoveLine\" (\"destinationLocationId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StockMoveLine_destinationLocationId_idx_307b052b\" exists on \"StockMoveLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_destinationLocationId_idx_307b052b\"",
+          "i",
+          "I",
+          "\"public\".\"StockMoveLine\"",
+          "btree",
+          "[\"destinationLocationId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StockMoveLine.StockMoveLine_productId_idx_5858600a",
+    "label": "Create index \"StockMoveLine_productId_idx_5858600a\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StockMoveLine_productId_idx_5858600a",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StockMoveLine_productId_idx_5858600a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_productId_idx_5858600a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StockMoveLine_productId_idx_5858600a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StockMoveLine_productId_idx_5858600a\"",
+        "sql": "CREATE INDEX \"StockMoveLine_productId_idx_5858600a\" ON \"public\".\"StockMoveLine\" (\"productId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StockMoveLine_productId_idx_5858600a\" exists on \"StockMoveLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_productId_idx_5858600a\"",
+          "i",
+          "I",
+          "\"public\".\"StockMoveLine\"",
+          "btree",
+          "[\"productId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StockMoveLine.StockMoveLine_sourceLocationId_idx_5c142354",
+    "label": "Create index \"StockMoveLine_sourceLocationId_idx_5c142354\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StockMoveLine_sourceLocationId_idx_5c142354",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StockMoveLine_sourceLocationId_idx_5c142354\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_sourceLocationId_idx_5c142354\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StockMoveLine_sourceLocationId_idx_5c142354\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StockMoveLine_sourceLocationId_idx_5c142354\"",
+        "sql": "CREATE INDEX \"StockMoveLine_sourceLocationId_idx_5c142354\" ON \"public\".\"StockMoveLine\" (\"sourceLocationId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StockMoveLine_sourceLocationId_idx_5c142354\" exists on \"StockMoveLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_sourceLocationId_idx_5c142354\"",
+          "i",
+          "I",
+          "\"public\".\"StockMoveLine\"",
+          "btree",
+          "[\"sourceLocationId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StockMoveLine.StockMoveLine_stockMoveId_idx_018ae9a9",
+    "label": "Create index \"StockMoveLine_stockMoveId_idx_018ae9a9\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StockMoveLine_stockMoveId_idx_018ae9a9",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StockMoveLine_stockMoveId_idx_018ae9a9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_stockMoveId_idx_018ae9a9\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StockMoveLine_stockMoveId_idx_018ae9a9\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StockMoveLine_stockMoveId_idx_018ae9a9\"",
+        "sql": "CREATE INDEX \"StockMoveLine_stockMoveId_idx_018ae9a9\" ON \"public\".\"StockMoveLine\" (\"stockMoveId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StockMoveLine_stockMoveId_idx_018ae9a9\" exists on \"StockMoveLine\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StockMoveLine_stockMoveId_idx_018ae9a9\"",
+          "i",
+          "I",
+          "\"public\".\"StockMoveLine\"",
+          "btree",
+          "[\"stockMoveId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BomHeader.BomHeader_finishedProductId_fkey",
+    "label": "Add foreign key \"BomHeader_finishedProductId_fkey\" on \"BomHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BomHeader_finishedProductId_fkey",
+        "table": "BomHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BomHeader_finishedProductId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BomHeader_finishedProductId_fkey",
+          "public",
+          "\"public\".\"BomHeader\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BomHeader_finishedProductId_fkey\" on \"BomHeader\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BomHeader_finishedProductId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BomHeader\"\nADD CONSTRAINT \"BomHeader_finishedProductId_fkey\"\nFOREIGN KEY (\"finishedProductId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BomHeader_finishedProductId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BomHeader_finishedProductId_fkey",
+          "public",
+          "\"public\".\"BomHeader\"",
+          "f",
+          "[\"finishedProductId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BomLine.BomLine_bomId_fkey",
+    "label": "Add foreign key \"BomLine_bomId_fkey\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BomLine_bomId_fkey",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BomLine_bomId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BomLine_bomId_fkey",
+          "public",
+          "\"public\".\"BomLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BomLine_bomId_fkey\" on \"BomLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BomLine_bomId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BomLine\"\nADD CONSTRAINT \"BomLine_bomId_fkey\"\nFOREIGN KEY (\"bomId\")\nREFERENCES \"public\".\"BomHeader\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BomLine_bomId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BomLine_bomId_fkey",
+          "public",
+          "\"public\".\"BomLine\"",
+          "f",
+          "[\"bomId\"]",
+          "\"public\".\"BomHeader\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BomLine.BomLine_componentProductId_fkey",
+    "label": "Add foreign key \"BomLine_componentProductId_fkey\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BomLine_componentProductId_fkey",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BomLine_componentProductId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BomLine_componentProductId_fkey",
+          "public",
+          "\"public\".\"BomLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BomLine_componentProductId_fkey\" on \"BomLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BomLine_componentProductId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BomLine\"\nADD CONSTRAINT \"BomLine_componentProductId_fkey\"\nFOREIGN KEY (\"componentProductId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BomLine_componentProductId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BomLine_componentProductId_fkey",
+          "public",
+          "\"public\".\"BomLine\"",
+          "f",
+          "[\"componentProductId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BomLine.BomLine_uomId_fkey",
+    "label": "Add foreign key \"BomLine_uomId_fkey\" on \"BomLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BomLine_uomId_fkey",
+        "table": "BomLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BomLine_uomId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BomLine_uomId_fkey",
+          "public",
+          "\"public\".\"BomLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BomLine_uomId_fkey\" on \"BomLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BomLine_uomId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BomLine\"\nADD CONSTRAINT \"BomLine_uomId_fkey\"\nFOREIGN KEY (\"uomId\")\nREFERENCES \"public\".\"UnitOfMeasure\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BomLine_uomId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BomLine_uomId_fkey",
+          "public",
+          "\"public\".\"BomLine\"",
+          "f",
+          "[\"uomId\"]",
+          "\"public\".\"UnitOfMeasure\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ManufacturingOrder.ManufacturingOrder_bomId_fkey",
+    "label": "Add foreign key \"ManufacturingOrder_bomId_fkey\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ManufacturingOrder_bomId_fkey",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ManufacturingOrder_bomId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_bomId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ManufacturingOrder_bomId_fkey\" on \"ManufacturingOrder\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ManufacturingOrder_bomId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ManufacturingOrder\"\nADD CONSTRAINT \"ManufacturingOrder_bomId_fkey\"\nFOREIGN KEY (\"bomId\")\nREFERENCES \"public\".\"BomHeader\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ManufacturingOrder_bomId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_bomId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\"",
+          "f",
+          "[\"bomId\"]",
+          "\"public\".\"BomHeader\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ManufacturingOrder.ManufacturingOrder_finishedProductId_fkey",
+    "label": "Add foreign key \"ManufacturingOrder_finishedProductId_fkey\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ManufacturingOrder_finishedProductId_fkey",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ManufacturingOrder_finishedProductId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_finishedProductId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ManufacturingOrder_finishedProductId_fkey\" on \"ManufacturingOrder\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ManufacturingOrder_finishedProductId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ManufacturingOrder\"\nADD CONSTRAINT \"ManufacturingOrder_finishedProductId_fkey\"\nFOREIGN KEY (\"finishedProductId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ManufacturingOrder_finishedProductId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_finishedProductId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\"",
+          "f",
+          "[\"finishedProductId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ManufacturingOrder.ManufacturingOrder_routingId_fkey",
+    "label": "Add foreign key \"ManufacturingOrder_routingId_fkey\" on \"ManufacturingOrder\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ManufacturingOrder_routingId_fkey",
+        "table": "ManufacturingOrder"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ManufacturingOrder_routingId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_routingId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ManufacturingOrder_routingId_fkey\" on \"ManufacturingOrder\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ManufacturingOrder_routingId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ManufacturingOrder\"\nADD CONSTRAINT \"ManufacturingOrder_routingId_fkey\"\nFOREIGN KEY (\"routingId\")\nREFERENCES \"public\".\"RoutingHeader\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ManufacturingOrder_routingId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ManufacturingOrder_routingId_fkey",
+          "public",
+          "\"public\".\"ManufacturingOrder\"",
+          "f",
+          "[\"routingId\"]",
+          "\"public\".\"RoutingHeader\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoMaterialLine.MoMaterialLine_bomLineId_fkey",
+    "label": "Add foreign key \"MoMaterialLine_bomLineId_fkey\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoMaterialLine_bomLineId_fkey",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoMaterialLine_bomLineId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoMaterialLine_bomLineId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoMaterialLine_bomLineId_fkey\" on \"MoMaterialLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoMaterialLine_bomLineId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoMaterialLine\"\nADD CONSTRAINT \"MoMaterialLine_bomLineId_fkey\"\nFOREIGN KEY (\"bomLineId\")\nREFERENCES \"public\".\"BomLine\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoMaterialLine_bomLineId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoMaterialLine_bomLineId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\"",
+          "f",
+          "[\"bomLineId\"]",
+          "\"public\".\"BomLine\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoMaterialLine.MoMaterialLine_moId_fkey",
+    "label": "Add foreign key \"MoMaterialLine_moId_fkey\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoMaterialLine_moId_fkey",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoMaterialLine_moId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoMaterialLine_moId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoMaterialLine_moId_fkey\" on \"MoMaterialLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoMaterialLine_moId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoMaterialLine\"\nADD CONSTRAINT \"MoMaterialLine_moId_fkey\"\nFOREIGN KEY (\"moId\")\nREFERENCES \"public\".\"ManufacturingOrder\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoMaterialLine_moId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoMaterialLine_moId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\"",
+          "f",
+          "[\"moId\"]",
+          "\"public\".\"ManufacturingOrder\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoMaterialLine.MoMaterialLine_productId_fkey",
+    "label": "Add foreign key \"MoMaterialLine_productId_fkey\" on \"MoMaterialLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoMaterialLine_productId_fkey",
+        "table": "MoMaterialLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoMaterialLine_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoMaterialLine_productId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoMaterialLine_productId_fkey\" on \"MoMaterialLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoMaterialLine_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoMaterialLine\"\nADD CONSTRAINT \"MoMaterialLine_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoMaterialLine_productId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoMaterialLine_productId_fkey",
+          "public",
+          "\"public\".\"MoMaterialLine\"",
+          "f",
+          "[\"productId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoOperationLine.MoOperationLine_moId_fkey",
+    "label": "Add foreign key \"MoOperationLine_moId_fkey\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoOperationLine_moId_fkey",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoOperationLine_moId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoOperationLine_moId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoOperationLine_moId_fkey\" on \"MoOperationLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoOperationLine_moId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoOperationLine\"\nADD CONSTRAINT \"MoOperationLine_moId_fkey\"\nFOREIGN KEY (\"moId\")\nREFERENCES \"public\".\"ManufacturingOrder\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoOperationLine_moId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoOperationLine_moId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\"",
+          "f",
+          "[\"moId\"]",
+          "\"public\".\"ManufacturingOrder\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoOperationLine.MoOperationLine_operationId_fkey",
+    "label": "Add foreign key \"MoOperationLine_operationId_fkey\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoOperationLine_operationId_fkey",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoOperationLine_operationId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoOperationLine_operationId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoOperationLine_operationId_fkey\" on \"MoOperationLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoOperationLine_operationId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoOperationLine\"\nADD CONSTRAINT \"MoOperationLine_operationId_fkey\"\nFOREIGN KEY (\"operationId\")\nREFERENCES \"public\".\"RoutingOperation\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoOperationLine_operationId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoOperationLine_operationId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\"",
+          "f",
+          "[\"operationId\"]",
+          "\"public\".\"RoutingOperation\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoOperationLine.MoOperationLine_workCenterId_fkey",
+    "label": "Add foreign key \"MoOperationLine_workCenterId_fkey\" on \"MoOperationLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoOperationLine_workCenterId_fkey",
+        "table": "MoOperationLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoOperationLine_workCenterId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoOperationLine_workCenterId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoOperationLine_workCenterId_fkey\" on \"MoOperationLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoOperationLine_workCenterId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoOperationLine\"\nADD CONSTRAINT \"MoOperationLine_workCenterId_fkey\"\nFOREIGN KEY (\"workCenterId\")\nREFERENCES \"public\".\"WorkCenter\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoOperationLine_workCenterId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoOperationLine_workCenterId_fkey",
+          "public",
+          "\"public\".\"MoOperationLine\"",
+          "f",
+          "[\"workCenterId\"]",
+          "\"public\".\"WorkCenter\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.MoProduction.MoProduction_moId_fkey",
+    "label": "Add foreign key \"MoProduction_moId_fkey\" on \"MoProduction\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "MoProduction_moId_fkey",
+        "table": "MoProduction"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"MoProduction_moId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "MoProduction_moId_fkey",
+          "public",
+          "\"public\".\"MoProduction\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"MoProduction_moId_fkey\" on \"MoProduction\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"MoProduction_moId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"MoProduction\"\nADD CONSTRAINT \"MoProduction_moId_fkey\"\nFOREIGN KEY (\"moId\")\nREFERENCES \"public\".\"ManufacturingOrder\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"MoProduction_moId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "MoProduction_moId_fkey",
+          "public",
+          "\"public\".\"MoProduction\"",
+          "f",
+          "[\"moId\"]",
+          "\"public\".\"ManufacturingOrder\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Product.Product_categoryId_fkey",
+    "label": "Add foreign key \"Product_categoryId_fkey\" on \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Product_categoryId_fkey",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Product_categoryId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Product_categoryId_fkey",
+          "public",
+          "\"public\".\"Product\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Product_categoryId_fkey\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Product_categoryId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Product\"\nADD CONSTRAINT \"Product_categoryId_fkey\"\nFOREIGN KEY (\"categoryId\")\nREFERENCES \"public\".\"ProductCategory\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Product_categoryId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Product_categoryId_fkey",
+          "public",
+          "\"public\".\"Product\"",
+          "f",
+          "[\"categoryId\"]",
+          "\"public\".\"ProductCategory\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Product.Product_uomId_fkey",
+    "label": "Add foreign key \"Product_uomId_fkey\" on \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Product_uomId_fkey",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Product_uomId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Product_uomId_fkey",
+          "public",
+          "\"public\".\"Product\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Product_uomId_fkey\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Product_uomId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Product\"\nADD CONSTRAINT \"Product_uomId_fkey\"\nFOREIGN KEY (\"uomId\")\nREFERENCES \"public\".\"UnitOfMeasure\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Product_uomId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Product_uomId_fkey",
+          "public",
+          "\"public\".\"Product\"",
+          "f",
+          "[\"uomId\"]",
+          "\"public\".\"UnitOfMeasure\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProductTax.ProductTax_productId_fkey",
+    "label": "Add foreign key \"ProductTax_productId_fkey\" on \"ProductTax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProductTax_productId_fkey",
+        "table": "ProductTax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProductTax_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProductTax_productId_fkey",
+          "public",
+          "\"public\".\"ProductTax\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProductTax_productId_fkey\" on \"ProductTax\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProductTax_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProductTax\"\nADD CONSTRAINT \"ProductTax_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProductTax_productId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProductTax_productId_fkey",
+          "public",
+          "\"public\".\"ProductTax\"",
+          "f",
+          "[\"productId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.ProductTax.ProductTax_taxId_fkey",
+    "label": "Add foreign key \"ProductTax_taxId_fkey\" on \"ProductTax\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "ProductTax_taxId_fkey",
+        "table": "ProductTax"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"ProductTax_taxId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProductTax_taxId_fkey",
+          "public",
+          "\"public\".\"ProductTax\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"ProductTax_taxId_fkey\" on \"ProductTax\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"ProductTax_taxId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"ProductTax\"\nADD CONSTRAINT \"ProductTax_taxId_fkey\"\nFOREIGN KEY (\"taxId\")\nREFERENCES \"public\".\"Tax\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"ProductTax_taxId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "ProductTax_taxId_fkey",
+          "public",
+          "\"public\".\"ProductTax\"",
+          "f",
+          "[\"taxId\"]",
+          "\"public\".\"Tax\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.RoutingHeader.RoutingHeader_finishedProductId_fkey",
+    "label": "Add foreign key \"RoutingHeader_finishedProductId_fkey\" on \"RoutingHeader\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "RoutingHeader_finishedProductId_fkey",
+        "table": "RoutingHeader"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"RoutingHeader_finishedProductId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RoutingHeader_finishedProductId_fkey",
+          "public",
+          "\"public\".\"RoutingHeader\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"RoutingHeader_finishedProductId_fkey\" on \"RoutingHeader\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"RoutingHeader_finishedProductId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"RoutingHeader\"\nADD CONSTRAINT \"RoutingHeader_finishedProductId_fkey\"\nFOREIGN KEY (\"finishedProductId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"RoutingHeader_finishedProductId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "RoutingHeader_finishedProductId_fkey",
+          "public",
+          "\"public\".\"RoutingHeader\"",
+          "f",
+          "[\"finishedProductId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.RoutingOperation.RoutingOperation_routingId_fkey",
+    "label": "Add foreign key \"RoutingOperation_routingId_fkey\" on \"RoutingOperation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "RoutingOperation_routingId_fkey",
+        "table": "RoutingOperation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"RoutingOperation_routingId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RoutingOperation_routingId_fkey",
+          "public",
+          "\"public\".\"RoutingOperation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"RoutingOperation_routingId_fkey\" on \"RoutingOperation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"RoutingOperation_routingId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"RoutingOperation\"\nADD CONSTRAINT \"RoutingOperation_routingId_fkey\"\nFOREIGN KEY (\"routingId\")\nREFERENCES \"public\".\"RoutingHeader\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"RoutingOperation_routingId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "RoutingOperation_routingId_fkey",
+          "public",
+          "\"public\".\"RoutingOperation\"",
+          "f",
+          "[\"routingId\"]",
+          "\"public\".\"RoutingHeader\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.RoutingOperation.RoutingOperation_workCenterId_fkey",
+    "label": "Add foreign key \"RoutingOperation_workCenterId_fkey\" on \"RoutingOperation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "RoutingOperation_workCenterId_fkey",
+        "table": "RoutingOperation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"RoutingOperation_workCenterId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "RoutingOperation_workCenterId_fkey",
+          "public",
+          "\"public\".\"RoutingOperation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"RoutingOperation_workCenterId_fkey\" on \"RoutingOperation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"RoutingOperation_workCenterId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"RoutingOperation\"\nADD CONSTRAINT \"RoutingOperation_workCenterId_fkey\"\nFOREIGN KEY (\"workCenterId\")\nREFERENCES \"public\".\"WorkCenter\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"RoutingOperation_workCenterId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "RoutingOperation_workCenterId_fkey",
+          "public",
+          "\"public\".\"RoutingOperation\"",
+          "f",
+          "[\"workCenterId\"]",
+          "\"public\".\"WorkCenter\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.StockLocation.StockLocation_warehouseId_fkey",
+    "label": "Add foreign key \"StockLocation_warehouseId_fkey\" on \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "StockLocation_warehouseId_fkey",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"StockLocation_warehouseId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockLocation_warehouseId_fkey",
+          "public",
+          "\"public\".\"StockLocation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"StockLocation_warehouseId_fkey\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"StockLocation_warehouseId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\"\nADD CONSTRAINT \"StockLocation_warehouseId_fkey\"\nFOREIGN KEY (\"warehouseId\")\nREFERENCES \"public\".\"Warehouse\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"StockLocation_warehouseId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "StockLocation_warehouseId_fkey",
+          "public",
+          "\"public\".\"StockLocation\"",
+          "f",
+          "[\"warehouseId\"]",
+          "\"public\".\"Warehouse\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.StockMoveLine.StockMoveLine_destinationLocationId_fkey",
+    "label": "Add foreign key \"StockMoveLine_destinationLocationId_fkey\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "StockMoveLine_destinationLocationId_fkey",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"StockMoveLine_destinationLocationId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockMoveLine_destinationLocationId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"StockMoveLine_destinationLocationId_fkey\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"StockMoveLine_destinationLocationId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\"\nADD CONSTRAINT \"StockMoveLine_destinationLocationId_fkey\"\nFOREIGN KEY (\"destinationLocationId\")\nREFERENCES \"public\".\"StockLocation\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"StockMoveLine_destinationLocationId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "StockMoveLine_destinationLocationId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\"",
+          "f",
+          "[\"destinationLocationId\"]",
+          "\"public\".\"StockLocation\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.StockMoveLine.StockMoveLine_productId_fkey",
+    "label": "Add foreign key \"StockMoveLine_productId_fkey\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "StockMoveLine_productId_fkey",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"StockMoveLine_productId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockMoveLine_productId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"StockMoveLine_productId_fkey\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"StockMoveLine_productId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\"\nADD CONSTRAINT \"StockMoveLine_productId_fkey\"\nFOREIGN KEY (\"productId\")\nREFERENCES \"public\".\"Product\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"StockMoveLine_productId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "StockMoveLine_productId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\"",
+          "f",
+          "[\"productId\"]",
+          "\"public\".\"Product\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.StockMoveLine.StockMoveLine_sourceLocationId_fkey",
+    "label": "Add foreign key \"StockMoveLine_sourceLocationId_fkey\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "StockMoveLine_sourceLocationId_fkey",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"StockMoveLine_sourceLocationId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockMoveLine_sourceLocationId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"StockMoveLine_sourceLocationId_fkey\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"StockMoveLine_sourceLocationId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\"\nADD CONSTRAINT \"StockMoveLine_sourceLocationId_fkey\"\nFOREIGN KEY (\"sourceLocationId\")\nREFERENCES \"public\".\"StockLocation\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"StockMoveLine_sourceLocationId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "StockMoveLine_sourceLocationId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\"",
+          "f",
+          "[\"sourceLocationId\"]",
+          "\"public\".\"StockLocation\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.StockMoveLine.StockMoveLine_stockMoveId_fkey",
+    "label": "Add foreign key \"StockMoveLine_stockMoveId_fkey\" on \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "StockMoveLine_stockMoveId_fkey",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"StockMoveLine_stockMoveId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockMoveLine_stockMoveId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"StockMoveLine_stockMoveId_fkey\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"StockMoveLine_stockMoveId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\"\nADD CONSTRAINT \"StockMoveLine_stockMoveId_fkey\"\nFOREIGN KEY (\"stockMoveId\")\nREFERENCES \"public\".\"StockMove\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"StockMoveLine_stockMoveId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "StockMoveLine_stockMoveId_fkey",
+          "public",
+          "\"public\".\"StockMoveLine\"",
+          "f",
+          "[\"stockMoveId\"]",
+          "\"public\".\"StockMove\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
