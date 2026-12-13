@@ -1,6 +1,27 @@
 // use prisma-8
 
 model User {
+  back_Prod_BomHeader_approvedById BomHeader[] @relation("Prod_BomHeader_approvedById")
+  back_Prod_RoutingHeader_approvedById RoutingHeader[] @relation("Prod_RoutingHeader_approvedById")
+  back_Prod_WorkCenter_managerId WorkCenter[] @relation("Prod_WorkCenter_managerId")
+  back_Prod_ManufacturingOrder_responsibleId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_responsibleId")
+  back_Prod_ProductionMembership_userId ProductionMembership[] @relation("Prod_ProductionMembership_userId")
+  back_Prod_ProductionWorkOrder_assignedId ProductionWorkOrder[] @relation("Prod_ProductionWorkOrder_assignedId")
+  back_Prod_ProductionTimeLog_employeeId ProductionTimeLog[] @relation("Prod_ProductionTimeLog_employeeId")
+  back_Prod_ProductionRecord_employeeId ProductionRecord[] @relation("Prod_ProductionRecord_employeeId")
+  back_Prod_ProductionQualityCheck_inspectorId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_inspectorId")
+  back_Prod_ProductionQualityAlert_assignedId ProductionQualityAlert[] @relation("Prod_ProductionQualityAlert_assignedId")
+  back_Prod_ProductionEquipment_responsibleId ProductionEquipment[] @relation("Prod_ProductionEquipment_responsibleId")
+  back_Prod_ProductionMaintenanceTeam_managerId ProductionMaintenanceTeam[] @relation("Prod_ProductionMaintenanceTeam_managerId")
+  back_Prod_ProductionMaintenance_requestedId ProductionMaintenance[] @relation("Prod_ProductionMaintenance_requestedId")
+  back_Prod_ProductionMaintenance_technicianId ProductionMaintenance[] @relation("Prod_ProductionMaintenance_technicianId")
+  back_Prod_ProductionChangeOrder_requestedId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_requestedId")
+  back_Prod_ProductionChangeOrder_approvedId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_approvedId")
+  back_Prod_ProductionAttachment_uploadedId ProductionAttachment[] @relation("Prod_ProductionAttachment_uploadedId")
+  back_Prod_ProductionNotification_userId ProductionNotification[] @relation("Prod_ProductionNotification_userId")
+  inv_StockMove_responsibleId StockMove[] @relation("StockMove_responsibleId")
+  inv_InventoryBatch_responsibleId InventoryBatch[] @relation("InventoryBatch_responsibleId")
+  inv_InventoryEvent_actorId InventoryEvent[] @relation("InventoryEvent_actorId")
   id                 Int        @id @default(autoincrement())
   email              String     @unique
   name               String?
@@ -78,31 +99,74 @@ model AuditLog {
 }
 
 model ProductCategory {
+  back_Prod_ProductionQualityPoint_categoryId ProductionQualityPoint[] @relation("Prod_ProductionQualityPoint_categoryId")
+  rel_parentId ProductCategory? @relation("ProductCategory_parentId", fields: [parentId], references: [id])
+  inv_ProductCategory_parentId ProductCategory[] @relation("ProductCategory_parentId")
+  inv_InventoryRoute_categoryId InventoryRoute[] @relation("InventoryRoute_categoryId")
   id           Int       @id @default(autoincrement())
   categoryName String
+  code         String?   @unique
+  parentId     Int?
+  description  String?
+  costingMethod String   @default("Standard Cost")
+  valuationMethod String @default("Manual")
+  active       Boolean   @default(true)
   products     Product[]
 }
 
 model UnitOfMeasure {
+  bomOutputs BomHeader[] @relation("BomOutputUom")
+  back_Prod_BomByproduct_uomId BomByproduct[] @relation("Prod_BomByproduct_uomId")
+  rel_referenceId UnitOfMeasure? @relation("UnitOfMeasure_referenceId", fields: [referenceId], references: [id])
+  inv_UnitOfMeasure_referenceId UnitOfMeasure[] @relation("UnitOfMeasure_referenceId")
+  inv_Product_purchaseUomId Product[] @relation("Product_purchaseUomId")
+  inv_StockLocation_capacityUomId StockLocation[] @relation("StockLocation_capacityUomId")
   id       Int       @id @default(autoincrement())
   uomName  String
-  uomCode  String
-  products Product[]
+  uomCode  String @unique
+  category String @default("Units")
+  referenceId Int?
+  conversionFactor Decimal @default(1)
+  rounding Decimal @default(0.001)
+  active Boolean @default(true)
+  products Product[] @relation("ProductInventoryUom")
   bomLines BomLine[]
 }
 
 model Product {
+  back_Prod_BomByproduct_productId BomByproduct[] @relation("Prod_BomByproduct_productId")
+  back_Prod_ProductionConsumption_productId ProductionConsumption[] @relation("Prod_ProductionConsumption_productId")
+  back_Prod_ProductionOutput_productId ProductionOutput[] @relation("Prod_ProductionOutput_productId")
+  back_Prod_ProductionQualityPoint_productId ProductionQualityPoint[] @relation("Prod_ProductionQualityPoint_productId")
+  back_Prod_ProductionDemand_productId ProductionDemand[] @relation("Prod_ProductionDemand_productId")
+  back_Prod_ProductionChangeOrder_productId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_productId")
+  canManufacture Boolean @default(false)
+  canSubcontract Boolean @default(false)
+  canBeComponent Boolean @default(true)
+  purchaseLeadDays Int @default(0)
+  supplierReference String?
+
+  rel_purchaseUomId UnitOfMeasure? @relation("Product_purchaseUomId", fields: [purchaseUomId], references: [id])
+  rel_templateId Product? @relation("Product_templateId", fields: [templateId], references: [id])
+  inv_Product_templateId Product[] @relation("Product_templateId")
+  inv_InventoryQuant_productId InventoryQuant[] @relation("InventoryQuant_productId")
+  inv_InventoryLot_productId InventoryLot[] @relation("InventoryLot_productId")
+  inv_InventoryReorderRule_productId InventoryReorderRule[] @relation("InventoryReorderRule_productId")
+  inv_InventoryRoute_productId InventoryRoute[] @relation("InventoryRoute_productId")
+  inv_InventoryPackaging_productId InventoryPackaging[] @relation("InventoryPackaging_productId")
+  inv_InventoryCostLayer_productId InventoryCostLayer[] @relation("InventoryCostLayer_productId")
+  inv_InventoryValuationEntry_productId InventoryValuationEntry[] @relation("InventoryValuationEntry_productId")
   id                 Int                  @id @default(autoincrement())
   productName        String
   productSku         String               @unique
   productType        String
   category           ProductCategory?     @relation(fields: [categoryId], references: [id])
   categoryId         Int?
-  uom                UnitOfMeasure        @relation(fields: [uomId], references: [id])
+  uom                UnitOfMeasure        @relation("ProductInventoryUom", fields: [uomId], references: [id])
   uomId              Int
   salesPrice         Decimal              @default(0)
   cost               Decimal              @default(0)
-  barcode            String?
+  barcode            String? @unique
   supplier           String?
   warehouseName      String?
   binLocation        String?
@@ -110,6 +174,18 @@ model Product {
   onHand             Decimal              @default(0)
   reserved           Decimal              @default(0)
   minThreshold       Decimal              @default(0)
+  active             Boolean              @default(true)
+  goodsType          String               @default("Goods")
+  tracking           String               @default("None")
+  weight             Decimal              @default(0)
+  volume             Decimal              @default(0)
+  purchaseUomId      Int?
+  salesEnabled       Boolean              @default(true)
+  purchaseEnabled    Boolean              @default(true)
+  notes              String?
+  imageUrl           String?
+  templateId         Int?
+  attributes         String?
   productTaxes       ProductTax[]
   bomHeaders         BomHeader[]
   bomLines           BomLine[]
@@ -150,6 +226,12 @@ model OperatingHours {
 }
 
 model Warehouse {
+  prod_companyId ProductionCompany? @relation("Prod_Warehouse_companyId", fields: [companyId], references: [id])
+  companyId Int?
+  warehouseType String @default("General")
+  manufacturingFlow String @default("One-Step Manufacturing")
+
+  inv_InventoryRoute_warehouseId InventoryRoute[] @relation("InventoryRoute_warehouseId")
   id                Int             @id @default(autoincrement())
   warehouseName     String
   warehouseCode     String          @unique
@@ -172,23 +254,73 @@ model Warehouse {
 }
 
 model StockLocation {
+  back_Prod_WorkCenter_locationId WorkCenter[] @relation("Prod_WorkCenter_locationId")
+  back_Prod_ManufacturingOrder_sourceLocationId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_sourceLocationId")
+  back_Prod_ManufacturingOrder_productionLocationId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_productionLocationId")
+  back_Prod_ManufacturingOrder_destinationLocationId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_destinationLocationId")
+  back_Prod_ManufacturingOrder_holdLocationId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_holdLocationId")
+  back_Prod_ManufacturingOrder_scrapLocationId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_scrapLocationId")
+  back_Prod_ProductionOutput_destinationId ProductionOutput[] @relation("Prod_ProductionOutput_destinationId")
+  back_Prod_ProductionSubcontract_supplierLocationId ProductionSubcontract[] @relation("Prod_ProductionSubcontract_supplierLocationId")
+  back_Prod_ProductionSubcontract_receiptLocationId ProductionSubcontract[] @relation("Prod_ProductionSubcontract_receiptLocationId")
+  operationSources InventoryOperationType[] @relation("OperationSource")
+  operationDestinations InventoryOperationType[] @relation("OperationDestination")
+  rel_parentId StockLocation? @relation("StockLocation_parentId", fields: [parentId], references: [id])
+  inv_StockLocation_parentId StockLocation[] @relation("StockLocation_parentId")
+  rel_capacityUomId UnitOfMeasure? @relation("StockLocation_capacityUomId", fields: [capacityUomId], references: [id])
+  inv_InventoryQuant_locationId InventoryQuant[] @relation("InventoryQuant_locationId")
+  inv_InventoryReorderRule_locationId InventoryReorderRule[] @relation("InventoryReorderRule_locationId")
+  inv_InventoryRouteRule_sourceId InventoryRouteRule[] @relation("InventoryRouteRule_sourceId")
+  inv_InventoryRouteRule_destinationId InventoryRouteRule[] @relation("InventoryRouteRule_destinationId")
+  inv_InventoryPackage_locationId InventoryPackage[] @relation("InventoryPackage_locationId")
   id            Int             @id @default(autoincrement())
   warehouse     Warehouse       @relation(fields: [warehouseId], references: [id])
   warehouseId   Int
   locationName  String
+  code          String? @unique
+  parentId      Int?
+  locationType  String @default("Internal")
+  capacity      Decimal @default(0)
+  capacityUomId Int?
+  active        Boolean @default(true)
   outgoingLines StockMoveLine[] @relation("SourceLocation")
   incomingLines StockMoveLine[] @relation("DestinationLocation")
 }
 
 model StockMove {
+  back_Prod_ProductionConsumption_moveId ProductionConsumption[] @relation("Prod_ProductionConsumption_moveId")
+  back_Prod_ProductionOutput_holdMoveId ProductionOutput[] @relation("Prod_ProductionOutput_holdMoveId")
+  back_Prod_ProductionOutput_releaseMoveId ProductionOutput[] @relation("Prod_ProductionOutput_releaseMoveId")
+  back_Prod_ProductionOutput_scrapMoveId ProductionOutput[] @relation("Prod_ProductionOutput_scrapMoveId")
+  back_Prod_ProductionSubcontract_transferMoveId ProductionSubcontract[] @relation("Prod_ProductionSubcontract_transferMoveId")
+  rel_responsibleId User? @relation("StockMove_responsibleId", fields: [responsibleId], references: [id])
+  rel_batchId InventoryBatch? @relation("StockMove_batchId", fields: [batchId], references: [id])
+  rel_returnOfId StockMove? @relation("StockMove_returnOfId", fields: [returnOfId], references: [id])
+  inv_StockMove_returnOfId StockMove[] @relation("StockMove_returnOfId")
+  inv_InventoryReservation_moveId InventoryReservation[] @relation("InventoryReservation_moveId")
+  inv_InventoryLandedCost_receiptId InventoryLandedCost[] @relation("InventoryLandedCost_receiptId")
   id           Int             @id @default(autoincrement())
-  referenceNo  String
+  referenceNo  String @unique
   movementType String
   status       String          @default("Draft")
+  partner      String?
+  origin       String?
+  scheduledDate DateTime @onCreate(now())
+  completedAt  DateTime?
+  responsibleId Int?
+  remarks      String?
+  returnOfId   Int?
+  batchId      Int?
   lines        StockMoveLine[]
+  @@index([status, movementType])
+  @@index([scheduledDate])
 }
 
 model StockMoveLine {
+  rel_lotId InventoryLot? @relation("StockMoveLine_lotId", fields: [lotId], references: [id])
+  rel_packageId InventoryPackage? @relation("StockMoveLine_packageId", fields: [packageId], references: [id])
+  inv_InventoryCostLayer_moveLineId InventoryCostLayer[] @relation("InventoryCostLayer_moveLineId")
+  inv_InventoryValuationEntry_moveLineId InventoryValuationEntry[] @relation("InventoryValuationEntry_moveLineId")
   id                    Int           @id @default(autoincrement())
   stockMove             StockMove     @relation(fields: [stockMoveId], references: [id])
   stockMoveId           Int
@@ -199,9 +331,258 @@ model StockMoveLine {
   destinationLocation   StockLocation @relation("DestinationLocation", fields: [destinationLocationId], references: [id])
   destinationLocationId Int
   quantity              Decimal
+  plannedQuantity       Decimal @default(0)
+  systemQuantity        Decimal?
+  countedQuantity       Decimal?
+  destinationPackageId  Int?
+  lotId                 Int?
+  packageId             Int?
+  unitCost              Decimal @default(0)
+  owner                 String @default("Company")
+}
+
+model InventoryQuant {
+  rel_productId Product @relation("InventoryQuant_productId", fields: [productId], references: [id])
+  rel_locationId StockLocation @relation("InventoryQuant_locationId", fields: [locationId], references: [id])
+  inv_InventoryReservation_quantId InventoryReservation[] @relation("InventoryReservation_quantId")
+  id Int @id @default(autoincrement())
+  productId Int
+  locationId Int
+  lotId Int @default(0)
+  packageId Int @default(0)
+  owner String @default("Company")
+  quantity Decimal @default(0)
+  reserved Decimal @default(0)
+  @@unique([productId, locationId, lotId, packageId, owner])
+}
+
+model InventoryReservation {
+  @@index([reference, status])
+  rel_quantId InventoryQuant @relation("InventoryReservation_quantId", fields: [quantId], references: [id])
+  rel_moveId StockMove? @relation("InventoryReservation_moveId", fields: [moveId], references: [id])
+  id Int @id @default(autoincrement())
+  quantId Int
+  moveId Int?
+  reference String
+  quantity Decimal
+  status String @default("Active")
+  createdAt DateTime @onCreate(now())
+}
+
+model InventoryLot {
+  back_Prod_ProductionOutput_lotId ProductionOutput[] @relation("Prod_ProductionOutput_lotId")
+  inv_StockMoveLine_lotId StockMoveLine[] @relation("StockMoveLine_lotId")
+  rel_productId Product @relation("InventoryLot_productId", fields: [productId], references: [id])
+  id Int @id @default(autoincrement())
+  productId Int
+  number String
+  kind String @default("Lot")
+  supplier String?
+  receiptReference String?
+  manufacturingDate DateTime?
+  expirationDate DateTime?
+  bestBeforeDate DateTime?
+  removalDate DateTime?
+  alertDate DateTime?
+  remarks String?
+  active Boolean @default(true)
+  @@unique([productId, number])
+}
+
+model InventoryReorderRule {
+  rel_productId Product @relation("InventoryReorderRule_productId", fields: [productId], references: [id])
+  rel_locationId StockLocation @relation("InventoryReorderRule_locationId", fields: [locationId], references: [id])
+  inv_InventoryProcurement_ruleId InventoryProcurement[] @relation("InventoryProcurement_ruleId")
+  id Int @id @default(autoincrement())
+  productId Int
+  locationId Int
+  minQty Decimal
+  maxQty Decimal
+  multipleQty Decimal @default(1)
+  vendor String?
+  route String @default("Buy")
+  leadDays Int @default(0)
+  active Boolean @default(true)
+  @@unique([productId, locationId])
+}
+
+model InventoryProcurement {
+  rel_ruleId InventoryReorderRule @relation("InventoryProcurement_ruleId", fields: [ruleId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  ruleId Int
+  quantity Decimal
+  status String @default("Draft")
+  createdAt DateTime @onCreate(now())
+}
+
+model InventoryRoute {
+  rel_productId Product? @relation("InventoryRoute_productId", fields: [productId], references: [id])
+  rel_categoryId ProductCategory? @relation("InventoryRoute_categoryId", fields: [categoryId], references: [id])
+  rel_warehouseId Warehouse? @relation("InventoryRoute_warehouseId", fields: [warehouseId], references: [id])
+  inv_InventoryRouteRule_routeId InventoryRouteRule[] @relation("InventoryRouteRule_routeId")
+  id Int @id @default(autoincrement())
+  name String
+  code String @unique
+  description String?
+  productId Int?
+  categoryId Int?
+  warehouseId Int?
+  active Boolean @default(true)
+}
+
+model InventoryRouteRule {
+  rel_routeId InventoryRoute @relation("InventoryRouteRule_routeId", fields: [routeId], references: [id])
+  rel_sourceId StockLocation @relation("InventoryRouteRule_sourceId", fields: [sourceId], references: [id])
+  rel_destinationId StockLocation @relation("InventoryRouteRule_destinationId", fields: [destinationId], references: [id])
+  id Int @id @default(autoincrement())
+  routeId Int
+  name String
+  action String
+  sourceId Int
+  destinationId Int
+  procurementMethod String @default("Stock")
+  sequence Int @default(10)
+  operationType String @default("Transfer")
+}
+
+model InventoryPackaging {
+  rel_productId Product @relation("InventoryPackaging_productId", fields: [productId], references: [id])
+  id Int @id @default(autoincrement())
+  name String
+  productId Int
+  quantity Decimal
+  barcode String? @unique
+  active Boolean @default(true)
+}
+
+model InventoryPackage {
+  inv_StockMoveLine_packageId StockMoveLine[] @relation("StockMoveLine_packageId")
+  rel_locationId StockLocation @relation("InventoryPackage_locationId", fields: [locationId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  type String @default("Box")
+  locationId Int
+  barcode String? @unique
+  active Boolean @default(true)
+}
+
+model InventoryBatch {
+  inv_StockMove_batchId StockMove[] @relation("StockMove_batchId")
+  rel_responsibleId User? @relation("InventoryBatch_responsibleId", fields: [responsibleId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  type String @default("Batch")
+  responsibleId Int?
+  scheduledDate DateTime @onCreate(now())
+  status String @default("Draft")
+  completedAt DateTime?
+}
+
+model InventoryCostLayer {
+  @@index([productId, createdAt])
+  rel_productId Product @relation("InventoryCostLayer_productId", fields: [productId], references: [id])
+  rel_moveLineId StockMoveLine @relation("InventoryCostLayer_moveLineId", fields: [moveLineId], references: [id])
+  id Int @id @default(autoincrement())
+  productId Int
+  moveLineId Int
+  quantity Decimal
+  remaining Decimal
+  unitCost Decimal
+  createdAt DateTime @onCreate(now())
+}
+
+model InventoryValuationEntry {
+  rel_productId Product @relation("InventoryValuationEntry_productId", fields: [productId], references: [id])
+  rel_moveLineId StockMoveLine @relation("InventoryValuationEntry_moveLineId", fields: [moveLineId], references: [id])
+  id Int @id @default(autoincrement())
+  productId Int
+  moveLineId Int
+  quantity Decimal
+  value Decimal
+  method String
+  createdAt DateTime @onCreate(now())
+}
+
+model InventoryLandedCost {
+  rel_receiptId StockMove @relation("InventoryLandedCost_receiptId", fields: [receiptId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  receiptId Int
+  expenseType String
+  amount Decimal
+  currency String @default("LKR")
+  method String @default("By Quantity")
+  status String @default("Draft")
+  allocations String?
+}
+
+model InventorySetting {
+  id Int @id @default(autoincrement())
+  key String @unique
+  value String
+}
+
+model InventoryEvent {
+  @@index([entity, entityId])
+  rel_actorId User @relation("InventoryEvent_actorId", fields: [actorId], references: [id])
+  id Int @id @default(autoincrement())
+  entity String
+  entityId Int
+  action String
+  actorId Int
+  actorName String
+  before String?
+  after String?
+  createdAt DateTime @onCreate(now())
+}
+
+model InventoryIntegrationEvent {
+  id Int @id @default(autoincrement())
+  reference String @unique
+  target String
+  payload String
+  status String @default("Pending")
+  createdAt DateTime @onCreate(now())
+  processedAt DateTime?
+}
+
+model InventoryOperationType {
+  source StockLocation? @relation("OperationSource", fields: [sourceId], references: [id])
+  destination StockLocation? @relation("OperationDestination", fields: [destinationId], references: [id])
+  id Int @id @default(autoincrement())
+  name String
+  code String @unique
+  operation String
+  sourceId Int?
+  destinationId Int?
+  active Boolean @default(true)
 }
 
 model BomHeader {
+  uomId Int?
+  prod_uom UnitOfMeasure? @relation("BomOutputUom", fields: [uomId], references: [id])
+  childUses BomLine[] @relation("ChildBom")
+  prod_companyId ProductionCompany? @relation("Prod_BomHeader_companyId", fields: [companyId], references: [id])
+  prod_previousVersionId BomHeader? @relation("Prod_BomHeader_previousVersionId", fields: [previousVersionId], references: [id])
+  back_Prod_BomHeader_previousVersionId BomHeader[] @relation("Prod_BomHeader_previousVersionId")
+  prod_approvedById User? @relation("Prod_BomHeader_approvedById", fields: [approvedById], references: [id])
+  back_Prod_ManufacturingOrder_masterBomId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_masterBomId")
+  back_Prod_BomByproduct_bomId BomByproduct[] @relation("Prod_BomByproduct_bomId")
+  back_Prod_ProductionChangeOrder_existingBomId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_existingBomId")
+  back_Prod_ProductionChangeOrder_proposedBomId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_proposedBomId")
+  companyId Int?
+  bomType String @default("Manufacture This Product")
+  consumptionPolicy String @default("Strict")
+  effectiveFrom DateTime?
+  effectiveTo DateTime?
+  description String?
+  previousVersionId Int?
+  approvedById Int?
+  approvedAt DateTime?
+  changeReason String?
+  active Boolean @default(true)
+
   id                 Int                  @id @default(autoincrement())
   finishedProduct    Product              @relation(fields: [finishedProductId], references: [id])
   finishedProductId  Int
@@ -209,13 +590,19 @@ model BomHeader {
   productionQuantity Decimal              @default(1)
   version            String
   status             String               @default("Draft")
-  lines              BomLine[]
-  manufacturingOrders ManufacturingOrder[]
+  lines              BomLine[] @relation("BomComponents")
+  manufacturingOrders ManufacturingOrder[] @relation("SnapshotBom")
 }
 
 model BomLine {
+  childBomId Int?
+  childBom BomHeader? @relation("ChildBom", fields: [childBomId], references: [id])
+  scrapPercent Decimal @default(0)
+  operationSequence Int?
+  notes String?
+
   id                 Int              @id @default(autoincrement())
-  bom                BomHeader        @relation(fields: [bomId], references: [id])
+  bom                BomHeader        @relation("BomComponents", fields: [bomId], references: [id])
   bomId              Int
   componentProduct   Product          @relation(fields: [componentProductId], references: [id])
   componentProductId Int
@@ -226,6 +613,21 @@ model BomLine {
 }
 
 model RoutingHeader {
+  prod_companyId ProductionCompany? @relation("Prod_RoutingHeader_companyId", fields: [companyId], references: [id])
+  prod_previousVersionId RoutingHeader? @relation("Prod_RoutingHeader_previousVersionId", fields: [previousVersionId], references: [id])
+  back_Prod_RoutingHeader_previousVersionId RoutingHeader[] @relation("Prod_RoutingHeader_previousVersionId")
+  prod_approvedById User? @relation("Prod_RoutingHeader_approvedById", fields: [approvedById], references: [id])
+  back_Prod_ManufacturingOrder_masterRoutingId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_masterRoutingId")
+  back_Prod_ProductionChangeOrder_existingRoutingId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_existingRoutingId")
+  back_Prod_ProductionChangeOrder_proposedRoutingId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_proposedRoutingId")
+  companyId Int?
+  name String?
+  description String?
+  previousVersionId Int?
+  approvedById Int?
+  approvedAt DateTime?
+  active Boolean @default(true)
+
   id                  Int                  @id @default(autoincrement())
   finishedProduct     Product              @relation(fields: [finishedProductId], references: [id])
   finishedProductId   Int
@@ -233,10 +635,35 @@ model RoutingHeader {
   version             String
   status              String               @default("Draft")
   operations          RoutingOperation[]
-  manufacturingOrders ManufacturingOrder[]
+  manufacturingOrders ManufacturingOrder[] @relation("SnapshotRouting")
 }
 
 model WorkCenter {
+  prod_companyId ProductionCompany? @relation("Prod_WorkCenter_companyId", fields: [companyId], references: [id])
+  prod_locationId StockLocation? @relation("Prod_WorkCenter_locationId", fields: [locationId], references: [id])
+  prod_managerId User? @relation("Prod_WorkCenter_managerId", fields: [managerId], references: [id])
+  prod_calendarId ProductionCalendar? @relation("Prod_WorkCenter_calendarId", fields: [calendarId], references: [id])
+  back_Prod_ProductionWorkOrder_workCenterId ProductionWorkOrder[] @relation("Prod_ProductionWorkOrder_workCenterId")
+  back_Prod_ProductionScheduleSlot_workCenterId ProductionScheduleSlot[] @relation("Prod_ProductionScheduleSlot_workCenterId")
+  back_Prod_ProductionQualityPoint_workCenterId ProductionQualityPoint[] @relation("Prod_ProductionQualityPoint_workCenterId")
+  back_Prod_ProductionEquipment_workCenterId ProductionEquipment[] @relation("Prod_ProductionEquipment_workCenterId")
+  back_Prod_ProductionMaintenance_workCenterId ProductionMaintenance[] @relation("Prod_ProductionMaintenance_workCenterId")
+  code String? @unique
+  companyId Int?
+  locationId Int?
+  managerId Int?
+  calendarId Int?
+  type String @default("Station")
+  capacity Int @default(1)
+  efficiency Decimal @default(100)
+  labourPerHour Decimal @default(0)
+  machinePerHour Decimal @default(0)
+  setupMinutes Decimal @default(0)
+  cleanupMinutes Decimal @default(0)
+  alternatives String @default("[]")
+  status String @default("Active")
+  description String?
+
   id             Int                @id @default(autoincrement())
   workCenterName String
   costPerHour    Decimal            @default(0)
@@ -245,6 +672,14 @@ model WorkCenter {
 }
 
 model RoutingOperation {
+  prod_worksheetId ProductionAttachment? @relation("Prod_RoutingOperation_worksheetId", fields: [worksheetId], references: [id])
+  setupMinutes Decimal @default(0)
+  cleanupMinutes Decimal @default(0)
+  dependencies String @default("[]")
+  instructions String?
+  worksheetId Int?
+  qualityRequired Boolean @default(false)
+
   id               Int               @id @default(autoincrement())
   routing          RoutingHeader     @relation(fields: [routingId], references: [id])
   routingId        Int
@@ -257,13 +692,53 @@ model RoutingOperation {
 }
 
 model ManufacturingOrder {
+  prod_companyId ProductionCompany? @relation("Prod_ManufacturingOrder_companyId", fields: [companyId], references: [id])
+  prod_masterBomId BomHeader? @relation("Prod_ManufacturingOrder_masterBomId", fields: [masterBomId], references: [id])
+  prod_masterRoutingId RoutingHeader? @relation("Prod_ManufacturingOrder_masterRoutingId", fields: [masterRoutingId], references: [id])
+  prod_parentOrderId ManufacturingOrder? @relation("Prod_ManufacturingOrder_parentOrderId", fields: [parentOrderId], references: [id])
+  back_Prod_ManufacturingOrder_parentOrderId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_parentOrderId")
+  prod_responsibleId User? @relation("Prod_ManufacturingOrder_responsibleId", fields: [responsibleId], references: [id])
+  prod_sourceLocationId StockLocation? @relation("Prod_ManufacturingOrder_sourceLocationId", fields: [sourceLocationId], references: [id])
+  prod_productionLocationId StockLocation? @relation("Prod_ManufacturingOrder_productionLocationId", fields: [productionLocationId], references: [id])
+  prod_destinationLocationId StockLocation? @relation("Prod_ManufacturingOrder_destinationLocationId", fields: [destinationLocationId], references: [id])
+  prod_holdLocationId StockLocation? @relation("Prod_ManufacturingOrder_holdLocationId", fields: [holdLocationId], references: [id])
+  prod_scrapLocationId StockLocation? @relation("Prod_ManufacturingOrder_scrapLocationId", fields: [scrapLocationId], references: [id])
+  back_Prod_ProductionWorkOrder_moId ProductionWorkOrder[] @relation("Prod_ProductionWorkOrder_moId")
+  back_Prod_ProductionRecord_moId ProductionRecord[] @relation("Prod_ProductionRecord_moId")
+  back_Prod_ProductionQualityCheck_moId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_moId")
+  back_Prod_ProductionQualityAlert_moId ProductionQualityAlert[] @relation("Prod_ProductionQualityAlert_moId")
+  back_Prod_ProductionSubcontract_moId ProductionSubcontract[] @relation("Prod_ProductionSubcontract_moId")
+  back_Prod_ProductionAttachment_moId ProductionAttachment[] @relation("Prod_ProductionAttachment_moId")
+  managedFlow Boolean @default(false)
+  companyId Int?
+  masterBomId Int?
+  masterRoutingId Int?
+  parentOrderId Int?
+  responsibleId Int?
+  scheduledStart DateTime?
+  deadline DateTime?
+  priority String @default("Normal")
+  origin String?
+  sourceLocationId Int?
+  productionLocationId Int?
+  destinationLocationId Int?
+  holdLocationId Int?
+  scrapLocationId Int?
+  approvedSnapshot String?
+  consumptionPolicy String @default("Strict")
+  overproductionPercent Decimal @default(0)
+  overheadBudget Decimal @default(0)
+  subcontractCost Decimal @default(0)
+  completedAt DateTime?
+  createdAt DateTime @onCreate(now())
+
   id                Int               @id @default(autoincrement())
   moNumber          String            @unique
   finishedProduct   Product           @relation(fields: [finishedProductId], references: [id])
   finishedProductId Int
-  bom               BomHeader         @relation(fields: [bomId], references: [id])
+  bom               BomHeader         @relation("SnapshotBom", fields: [bomId], references: [id])
   bomId             Int
-  routing           RoutingHeader     @relation(fields: [routingId], references: [id])
+  routing           RoutingHeader     @relation("SnapshotRouting", fields: [routingId], references: [id])
   routingId         Int
   plannedQuantity   Decimal
   status            String            @default("Draft")
@@ -304,4 +779,384 @@ model MoProduction {
   moId             Int
   quantityProduced Decimal            @default(0)
   quantityRejected Decimal            @default(0)
+}
+
+model ProductionCompany {
+  back_Prod_Warehouse_companyId Warehouse[] @relation("Prod_Warehouse_companyId")
+  back_Prod_BomHeader_companyId BomHeader[] @relation("Prod_BomHeader_companyId")
+  back_Prod_RoutingHeader_companyId RoutingHeader[] @relation("Prod_RoutingHeader_companyId")
+  back_Prod_WorkCenter_companyId WorkCenter[] @relation("Prod_WorkCenter_companyId")
+  back_Prod_ManufacturingOrder_companyId ManufacturingOrder[] @relation("Prod_ManufacturingOrder_companyId")
+  back_Prod_ProductionMembership_companyId ProductionMembership[] @relation("Prod_ProductionMembership_companyId")
+  back_Prod_ProductionCalendar_companyId ProductionCalendar[] @relation("Prod_ProductionCalendar_companyId")
+  back_Prod_ProductionQualityPoint_companyId ProductionQualityPoint[] @relation("Prod_ProductionQualityPoint_companyId")
+  back_Prod_ProductionEquipment_companyId ProductionEquipment[] @relation("Prod_ProductionEquipment_companyId")
+  back_Prod_ProductionMaintenanceTeam_companyId ProductionMaintenanceTeam[] @relation("Prod_ProductionMaintenanceTeam_companyId")
+  back_Prod_ProductionDemand_companyId ProductionDemand[] @relation("Prod_ProductionDemand_companyId")
+  back_Prod_ProductionChangeOrder_companyId ProductionChangeOrder[] @relation("Prod_ProductionChangeOrder_companyId")
+  back_Prod_ProductionSubcontract_companyId ProductionSubcontract[] @relation("Prod_ProductionSubcontract_companyId")
+  back_Prod_ProductionAttachment_companyId ProductionAttachment[] @relation("Prod_ProductionAttachment_companyId")
+  back_Prod_ProductionNotification_companyId ProductionNotification[] @relation("Prod_ProductionNotification_companyId")
+  id Int @id @default(autoincrement())
+  name String @unique
+  currency String @default("LKR")
+  active Boolean @default(true)
+}
+model ProductionMembership {
+  prod_companyId ProductionCompany @relation("Prod_ProductionMembership_companyId", fields: [companyId], references: [id])
+  prod_userId User @relation("Prod_ProductionMembership_userId", fields: [userId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  userId Int
+  @@unique([companyId,userId])
+}
+model ProductionCalendar {
+  back_Prod_WorkCenter_calendarId WorkCenter[] @relation("Prod_WorkCenter_calendarId")
+  prod_companyId ProductionCompany @relation("Prod_ProductionCalendar_companyId", fields: [companyId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  name String
+  timezone String @default("Asia/Colombo")
+  weekdays String @default("1,2,3,4,5")
+  startHour Int @default(9)
+  endHour Int @default(17)
+  holidays String @default("[]")
+  active Boolean @default(true)
+}
+model BomByproduct {
+  prod_bomId BomHeader @relation("Prod_BomByproduct_bomId", fields: [bomId], references: [id])
+  prod_productId Product @relation("Prod_BomByproduct_productId", fields: [productId], references: [id])
+  prod_uomId UnitOfMeasure @relation("Prod_BomByproduct_uomId", fields: [uomId], references: [id])
+  id Int @id @default(autoincrement())
+  bomId Int
+  productId Int
+  quantity Decimal
+  uomId Int
+  costPercent Decimal @default(0)
+  operationSequence Int?
+}
+model ProductionWorkOrder {
+  prod_moId ManufacturingOrder @relation("Prod_ProductionWorkOrder_moId", fields: [moId], references: [id])
+  prod_workCenterId WorkCenter @relation("Prod_ProductionWorkOrder_workCenterId", fields: [workCenterId], references: [id])
+  prod_assignedId User? @relation("Prod_ProductionWorkOrder_assignedId", fields: [assignedId], references: [id])
+  prod_worksheetId ProductionAttachment? @relation("Prod_ProductionWorkOrder_worksheetId", fields: [worksheetId], references: [id])
+  back_Prod_ProductionTimeLog_workOrderId ProductionTimeLog[] @relation("Prod_ProductionTimeLog_workOrderId")
+  back_Prod_ProductionScheduleSlot_workOrderId ProductionScheduleSlot[] @relation("Prod_ProductionScheduleSlot_workOrderId")
+  back_Prod_ProductionQualityCheck_workOrderId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_workOrderId")
+  id Int @id @default(autoincrement())
+  reference String @unique
+  moId Int
+  workCenterId Int
+  assignedId Int?
+  sequence Int
+  name String
+  dependencies String @default("[]")
+  instructions String?
+  worksheetId Int?
+  qualityRequired Boolean @default(false)
+  plannedMinutes Decimal
+  plannedStart DateTime?
+  plannedEnd DateTime?
+  actualStart DateTime?
+  actualEnd DateTime?
+  runningSince DateTime?
+  productiveSeconds Decimal @default(0)
+  processedQuantity Decimal @default(0)
+  rejectedQuantity Decimal @default(0)
+  centerRate Decimal @default(0)
+  labourRate Decimal @default(0)
+  machineRate Decimal @default(0)
+  status String @default("Pending")
+  @@unique([moId,sequence])
+}
+model ProductionTimeLog {
+  prod_workOrderId ProductionWorkOrder @relation("Prod_ProductionTimeLog_workOrderId", fields: [workOrderId], references: [id])
+  prod_employeeId User @relation("Prod_ProductionTimeLog_employeeId", fields: [employeeId], references: [id])
+  id Int @id @default(autoincrement())
+  workOrderId Int
+  employeeId Int
+  startedAt DateTime
+  endedAt DateTime?
+  seconds Decimal @default(0)
+}
+model ProductionScheduleSlot {
+  prod_workOrderId ProductionWorkOrder @relation("Prod_ProductionScheduleSlot_workOrderId", fields: [workOrderId], references: [id])
+  prod_workCenterId WorkCenter @relation("Prod_ProductionScheduleSlot_workCenterId", fields: [workCenterId], references: [id])
+  id Int @id @default(autoincrement())
+  workOrderId Int
+  workCenterId Int
+  startAt DateTime
+  endAt DateTime
+  @@index([workCenterId,startAt,endAt])
+}
+model ProductionRecord {
+  prod_moId ManufacturingOrder @relation("Prod_ProductionRecord_moId", fields: [moId], references: [id])
+  prod_employeeId User @relation("Prod_ProductionRecord_employeeId", fields: [employeeId], references: [id])
+  back_Prod_ProductionConsumption_recordId ProductionConsumption[] @relation("Prod_ProductionConsumption_recordId")
+  back_Prod_ProductionOutput_recordId ProductionOutput[] @relation("Prod_ProductionOutput_recordId")
+  back_Prod_ProductionQualityCheck_recordId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_recordId")
+  id Int @id @default(autoincrement())
+  reference String @unique
+  moId Int
+  employeeId Int
+  quantity Decimal
+  accepted Decimal
+  rejected Decimal
+  materialCost Decimal @default(0)
+  labourCost Decimal @default(0)
+  centerCost Decimal @default(0)
+  machineCost Decimal @default(0)
+  overheadCost Decimal @default(0)
+  subcontractCost Decimal @default(0)
+  totalCost Decimal @default(0)
+  notes String?
+  status String @default("Pending Quality")
+  createdAt DateTime @onCreate(now())
+  releasedAt DateTime?
+}
+model ProductionConsumption {
+  prod_recordId ProductionRecord @relation("Prod_ProductionConsumption_recordId", fields: [recordId], references: [id])
+  prod_productId Product @relation("Prod_ProductionConsumption_productId", fields: [productId], references: [id])
+  prod_moveId StockMove @relation("Prod_ProductionConsumption_moveId", fields: [moveId], references: [id])
+  id Int @id @default(autoincrement())
+  recordId Int
+  productId Int
+  moveId Int
+  quantity Decimal
+  value Decimal
+}
+model ProductionOutput {
+  prod_recordId ProductionRecord @relation("Prod_ProductionOutput_recordId", fields: [recordId], references: [id])
+  prod_productId Product @relation("Prod_ProductionOutput_productId", fields: [productId], references: [id])
+  prod_lotId InventoryLot? @relation("Prod_ProductionOutput_lotId", fields: [lotId], references: [id])
+  prod_destinationId StockLocation @relation("Prod_ProductionOutput_destinationId", fields: [destinationId], references: [id])
+  prod_holdMoveId StockMove @relation("Prod_ProductionOutput_holdMoveId", fields: [holdMoveId], references: [id])
+  prod_releaseMoveId StockMove? @relation("Prod_ProductionOutput_releaseMoveId", fields: [releaseMoveId], references: [id])
+  prod_scrapMoveId StockMove? @relation("Prod_ProductionOutput_scrapMoveId", fields: [scrapMoveId], references: [id])
+  id Int @id @default(autoincrement())
+  recordId Int
+  productId Int
+  lotId Int?
+  quantity Decimal
+  accepted Decimal
+  rejected Decimal
+  destinationId Int
+  holdMoveId Int
+  releaseMoveId Int?
+  scrapMoveId Int?
+  unitCost Decimal
+  kind String @default("Finished good")
+}
+model ProductionQualityPoint {
+  prod_companyId ProductionCompany @relation("Prod_ProductionQualityPoint_companyId", fields: [companyId], references: [id])
+  prod_productId Product? @relation("Prod_ProductionQualityPoint_productId", fields: [productId], references: [id])
+  prod_categoryId ProductCategory? @relation("Prod_ProductionQualityPoint_categoryId", fields: [categoryId], references: [id])
+  prod_workCenterId WorkCenter? @relation("Prod_ProductionQualityPoint_workCenterId", fields: [workCenterId], references: [id])
+  back_Prod_ProductionQualityCheck_pointId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_pointId")
+  id Int @id @default(autoincrement())
+  companyId Int
+  name String
+  productId Int?
+  categoryId Int?
+  workCenterId Int?
+  operationSequence Int?
+  frequency String @default("On Manufacturing Order Completion")
+  type String @default("Pass/Fail")
+  minimum Decimal?
+  maximum Decimal?
+  unit String?
+  instructions String?
+  checklist String @default("[]")
+  samplingPercent Decimal @default(10)
+  required Boolean @default(true)
+  active Boolean @default(true)
+}
+model ProductionQualityCheck {
+  prod_pointId ProductionQualityPoint? @relation("Prod_ProductionQualityCheck_pointId", fields: [pointId], references: [id])
+  prod_moId ManufacturingOrder @relation("Prod_ProductionQualityCheck_moId", fields: [moId], references: [id])
+  prod_workOrderId ProductionWorkOrder? @relation("Prod_ProductionQualityCheck_workOrderId", fields: [workOrderId], references: [id])
+  prod_recordId ProductionRecord? @relation("Prod_ProductionQualityCheck_recordId", fields: [recordId], references: [id])
+  prod_inspectorId User? @relation("Prod_ProductionQualityCheck_inspectorId", fields: [inspectorId], references: [id])
+  prod_previousCheckId ProductionQualityCheck? @relation("Prod_ProductionQualityCheck_previousCheckId", fields: [previousCheckId], references: [id])
+  back_Prod_ProductionQualityCheck_previousCheckId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_previousCheckId")
+  prod_attachmentId ProductionAttachment? @relation("Prod_ProductionQualityCheck_attachmentId", fields: [attachmentId], references: [id])
+  back_Prod_ProductionQualityAlert_checkId ProductionQualityAlert[] @relation("Prod_ProductionQualityAlert_checkId")
+  id Int @id @default(autoincrement())
+  reference String @unique
+  pointId Int?
+  moId Int
+  workOrderId Int?
+  recordId Int?
+  inspectorId Int?
+  previousCheckId Int?
+  type String
+  name String
+  minimum Decimal?
+  maximum Decimal?
+  instructions String?
+  checklist String @default("[]")
+  required Boolean @default(true)
+  measurement Decimal?
+  actualResult String?
+  attachmentId Int?
+  result String @default("Pending")
+  inspectedAt DateTime?
+  createdAt DateTime @onCreate(now())
+}
+model ProductionQualityAlert {
+  prod_checkId ProductionQualityCheck @relation("Prod_ProductionQualityAlert_checkId", fields: [checkId], references: [id])
+  prod_moId ManufacturingOrder @relation("Prod_ProductionQualityAlert_moId", fields: [moId], references: [id])
+  prod_assignedId User? @relation("Prod_ProductionQualityAlert_assignedId", fields: [assignedId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  checkId Int
+  moId Int
+  description String
+  assignedId Int?
+  resolution String?
+  status String @default("Open")
+  createdAt DateTime @onCreate(now())
+}
+model ProductionEquipment {
+  prod_companyId ProductionCompany @relation("Prod_ProductionEquipment_companyId", fields: [companyId], references: [id])
+  prod_workCenterId WorkCenter? @relation("Prod_ProductionEquipment_workCenterId", fields: [workCenterId], references: [id])
+  prod_teamId ProductionMaintenanceTeam? @relation("Prod_ProductionEquipment_teamId", fields: [teamId], references: [id])
+  prod_responsibleId User? @relation("Prod_ProductionEquipment_responsibleId", fields: [responsibleId], references: [id])
+  back_Prod_ProductionMaintenance_equipmentId ProductionMaintenance[] @relation("Prod_ProductionMaintenance_equipmentId")
+  id Int @id @default(autoincrement())
+  companyId Int
+  name String
+  code String @unique
+  category String?
+  manufacturer String?
+  model String?
+  serialNumber String?
+  workCenterId Int?
+  teamId Int?
+  responsibleId Int?
+  purchaseDate DateTime?
+  warrantyExpiry DateTime?
+  nextMaintenance DateTime?
+  status String @default("Active")
+}
+model ProductionMaintenanceTeam {
+  back_Prod_ProductionEquipment_teamId ProductionEquipment[] @relation("Prod_ProductionEquipment_teamId")
+  prod_companyId ProductionCompany @relation("Prod_ProductionMaintenanceTeam_companyId", fields: [companyId], references: [id])
+  prod_managerId User? @relation("Prod_ProductionMaintenanceTeam_managerId", fields: [managerId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  name String
+  managerId Int?
+  active Boolean @default(true)
+}
+model ProductionMaintenance {
+  prod_equipmentId ProductionEquipment @relation("Prod_ProductionMaintenance_equipmentId", fields: [equipmentId], references: [id])
+  prod_workCenterId WorkCenter? @relation("Prod_ProductionMaintenance_workCenterId", fields: [workCenterId], references: [id])
+  prod_requestedId User @relation("Prod_ProductionMaintenance_requestedId", fields: [requestedId], references: [id])
+  prod_technicianId User? @relation("Prod_ProductionMaintenance_technicianId", fields: [technicianId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  equipmentId Int
+  workCenterId Int?
+  type String @default("Corrective Maintenance")
+  priority String @default("Normal")
+  description String
+  requestedId Int
+  technicianId Int?
+  scheduledStart DateTime
+  scheduledEnd DateTime
+  actualStart DateTime?
+  completedAt DateTime?
+  downtimeSeconds Decimal @default(0)
+  resolution String?
+  status String @default("New")
+}
+model ProductionDemand {
+  prod_companyId ProductionCompany @relation("Prod_ProductionDemand_companyId", fields: [companyId], references: [id])
+  prod_productId Product @relation("Prod_ProductionDemand_productId", fields: [productId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  productId Int
+  periodStart DateTime
+  periodEnd DateTime
+  forecastDemand Decimal
+  actualDemand Decimal @default(0)
+  minimumStock Decimal @default(0)
+  targetStock Decimal @default(0)
+  plannedProduction Decimal @default(0)
+  plannedReplenishment Decimal @default(0)
+  active Boolean @default(true)
+}
+model ProductionChangeOrder {
+  prod_companyId ProductionCompany @relation("Prod_ProductionChangeOrder_companyId", fields: [companyId], references: [id])
+  prod_productId Product @relation("Prod_ProductionChangeOrder_productId", fields: [productId], references: [id])
+  prod_existingBomId BomHeader @relation("Prod_ProductionChangeOrder_existingBomId", fields: [existingBomId], references: [id])
+  prod_proposedBomId BomHeader @relation("Prod_ProductionChangeOrder_proposedBomId", fields: [proposedBomId], references: [id])
+  prod_existingRoutingId RoutingHeader? @relation("Prod_ProductionChangeOrder_existingRoutingId", fields: [existingRoutingId], references: [id])
+  prod_proposedRoutingId RoutingHeader? @relation("Prod_ProductionChangeOrder_proposedRoutingId", fields: [proposedRoutingId], references: [id])
+  prod_requestedId User @relation("Prod_ProductionChangeOrder_requestedId", fields: [requestedId], references: [id])
+  prod_approvedId User? @relation("Prod_ProductionChangeOrder_approvedId", fields: [approvedId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  companyId Int
+  productId Int
+  existingBomId Int
+  proposedBomId Int
+  existingRoutingId Int?
+  proposedRoutingId Int?
+  reason String
+  description String?
+  requestedId Int
+  approvedId Int?
+  effectiveDate DateTime
+  status String @default("Draft")
+}
+model ProductionSubcontract {
+  prod_companyId ProductionCompany @relation("Prod_ProductionSubcontract_companyId", fields: [companyId], references: [id])
+  prod_moId ManufacturingOrder @relation("Prod_ProductionSubcontract_moId", fields: [moId], references: [id])
+  prod_supplierLocationId StockLocation @relation("Prod_ProductionSubcontract_supplierLocationId", fields: [supplierLocationId], references: [id])
+  prod_receiptLocationId StockLocation @relation("Prod_ProductionSubcontract_receiptLocationId", fields: [receiptLocationId], references: [id])
+  prod_transferMoveId StockMove? @relation("Prod_ProductionSubcontract_transferMoveId", fields: [transferMoveId], references: [id])
+  id Int @id @default(autoincrement())
+  reference String @unique
+  companyId Int
+  supplier String
+  moId Int
+  supplierLocationId Int
+  receiptLocationId Int
+  expectedDate DateTime
+  cost Decimal @default(0)
+  transferMoveId Int?
+  status String @default("Draft")
+}
+model ProductionAttachment {
+  back_Prod_RoutingOperation_worksheetId RoutingOperation[] @relation("Prod_RoutingOperation_worksheetId")
+  back_Prod_ProductionWorkOrder_worksheetId ProductionWorkOrder[] @relation("Prod_ProductionWorkOrder_worksheetId")
+  back_Prod_ProductionQualityCheck_attachmentId ProductionQualityCheck[] @relation("Prod_ProductionQualityCheck_attachmentId")
+  prod_companyId ProductionCompany @relation("Prod_ProductionAttachment_companyId", fields: [companyId], references: [id])
+  prod_uploadedId User @relation("Prod_ProductionAttachment_uploadedId", fields: [uploadedId], references: [id])
+  prod_moId ManufacturingOrder? @relation("Prod_ProductionAttachment_moId", fields: [moId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  filename String
+  storageKey String @unique
+  mimeType String
+  size Int
+  uploadedId Int
+  moId Int?
+  createdAt DateTime @onCreate(now())
+}
+model ProductionNotification {
+  prod_companyId ProductionCompany @relation("Prod_ProductionNotification_companyId", fields: [companyId], references: [id])
+  prod_userId User? @relation("Prod_ProductionNotification_userId", fields: [userId], references: [id])
+  id Int @id @default(autoincrement())
+  companyId Int
+  userId Int?
+  reference String @unique
+  title String
+  description String
+  entity String
+  entityId Int
+  readAt DateTime?
+  createdAt DateTime @onCreate(now())
 }

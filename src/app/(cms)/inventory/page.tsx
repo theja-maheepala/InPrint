@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 
 import { InventoryClient } from "@/components/inventory/inventory-client";
-import { requireUser } from "@/lib/auth/dal";
+import { requirePermission } from "@/lib/auth/dal";
 import { type InventoryItem, toNumber } from "@/lib/inventory";
 import { loadWarehouses } from "@/lib/warehouses";
 import { db } from "@/prisma/db";
@@ -9,30 +9,35 @@ import { db } from "@/prisma/db";
 export const instant = false;
 
 export default async function InventoryPage() {
-  await requireUser();
+  await requirePermission("inventory.view");
+  await requirePermission("inventory.valuation");
+  await requirePermission("inventory.manage");
+  await requirePermission("inventory.export");
   await connection();
 
-  const [{ warehouses, options, operatingHours }, products] = await Promise.all([
-    loadWarehouses(),
-    db.orm.public.Product.select(
-      "id",
-      "productSku",
-      "productName",
-      "productType",
-      "barcode",
-      "supplier",
-      "warehouseName",
-      "binLocation",
-      "owner",
-      "onHand",
-      "reserved",
-      "cost",
-      "minThreshold",
-    )
-      .include("uom")
-      .orderBy((p) => p.productSku.asc())
-      .all(),
-  ]);
+  const [{ warehouses, options, operatingHours }, products] = await Promise.all(
+    [
+      loadWarehouses(),
+      db.orm.public.Product.select(
+        "id",
+        "productSku",
+        "productName",
+        "productType",
+        "barcode",
+        "supplier",
+        "warehouseName",
+        "binLocation",
+        "owner",
+        "onHand",
+        "reserved",
+        "cost",
+        "minThreshold",
+      )
+        .include("uom")
+        .orderBy((p) => p.productSku.asc())
+        .all(),
+    ],
+  );
 
   const items: InventoryItem[] = products.map((product) => ({
     id: product.id,

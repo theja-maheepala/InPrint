@@ -15,6 +15,9 @@ import {
 
 const LABEL_MAP: Record<string, string> = {
   inventory: "Inventory",
+  manufacturing: "Manufacturing",
+  boms: "Bills of materials",
+  manage: "Workspace",
   register: "Register material",
   "manufacturing-orders": "Manufacturing orders",
   new: "New order",
@@ -47,7 +50,10 @@ export function CmsBreadcrumb() {
   const trail = [
     { href: "/", label: "Dashboard" },
     ...parts.map((segment, index) => ({
-      href: `/${parts.slice(0, index + 1).join("/")}`,
+      href:
+        segment === "manufacturing"
+          ? "/manufacturing/manage/overview"
+          : `/${parts.slice(0, index + 1).join("/")}`,
       label: labelForSegment(segment, index, parts),
     })),
   ];

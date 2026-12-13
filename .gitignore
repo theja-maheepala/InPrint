@@ -44,3 +44,8 @@ dist/
 AGENTS.md
 skills-lock.json
 docker-compose.yml
+# Private inventory uploads and database backups
+/data/inventory-images/
+/backups/
+
+/data/production-documents/

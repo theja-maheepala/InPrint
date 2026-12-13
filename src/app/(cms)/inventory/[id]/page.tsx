@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 
 import { MaterialDetailForm } from "@/components/inventory/material-detail-form";
-import { requireUser } from "@/lib/auth/dal";
+import { requirePermission } from "@/lib/auth/dal";
 import { type InventoryItem, toNumber } from "@/lib/inventory";
 import { loadWarehouses } from "@/lib/warehouses";
 import { db } from "@/prisma/db";
@@ -14,7 +14,10 @@ export default async function MaterialDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireUser();
+  await requirePermission("inventory.view");
+  await requirePermission("inventory.valuation");
+  await requirePermission("inventory.manage");
+  await requirePermission("inventory.export");
   await connection();
 
   const { id } = await params;

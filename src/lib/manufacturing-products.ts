@@ -26,8 +26,9 @@ function mapProduct(product: {
 
 export async function loadMoProductOptions() {
   const [finishedRows, componentRows] = await Promise.all([
-    db.orm.public.Product.where({ productType: "Finished Good" })
+    db.orm.public.Product.where({ productType: "Finished Good", active: true })
       .select(
+        "active",
         "id",
         "productSku",
         "productName",
@@ -43,6 +44,7 @@ export async function loadMoProductOptions() {
       p.productType.in(["Raw Material", "Component"]),
     )
       .select(
+        "active",
         "id",
         "productSku",
         "productName",
@@ -58,6 +60,6 @@ export async function loadMoProductOptions() {
 
   return {
     finishedGoods: finishedRows.map(mapProduct),
-    components: componentRows.map(mapProduct),
+    components: componentRows.filter((p) => p.active).map(mapProduct),
   };
 }

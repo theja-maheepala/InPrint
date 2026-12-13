@@ -11,9 +11,8 @@ import {
   SearchIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState } from "react";
 
-import { receiveStock } from "@/app/actions/inventory";
 import { MetricCard } from "@/components/cms/metric-card";
 import { ImportMaterialsMenu } from "@/components/inventory/import-materials-menu";
 import { OperatingHoursList } from "@/components/inventory/operating-hours-list";
@@ -50,7 +49,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
   TableBody,
@@ -94,7 +92,9 @@ function typeBadgeVariant(type: string) {
 
 function downloadCsv(name: string, rows: (string | number)[][]) {
   const quote = (v: string | number) =>
-    `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    `"${String(v)
+      .replace(/^[=+\-@]/, "'$&")
+      .replace(/"/g, '""')}"`;
   const url = URL.createObjectURL(
     new Blob([rows.map((r) => r.map(quote).join(",")).join("\n")], {
       type: "text/csv",
@@ -119,7 +119,6 @@ export function InventoryClient({
   operatingHours: OperatingHoursOption[];
 }) {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState("materials");
   const [warehousePage, setWarehousePage] = useState<
     "warehouses" | "operating-hours"
@@ -127,7 +126,6 @@ export function InventoryClient({
   const [filter, setFilter] = useState("all");
   const [warehouse, setWarehouse] = useState("all");
   const [search, setSearch] = useState("");
-  const [receivingId, setReceivingId] = useState<number | null>(null);
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -167,15 +165,6 @@ export function InventoryClient({
     ];
   }, [items, warehouses]);
 
-  function quickReceive(id: number) {
-    setReceivingId(id);
-    startTransition(async () => {
-      await receiveStock(id);
-      router.refresh();
-      setReceivingId(null);
-    });
-  }
-
   function exportCsv() {
     downloadCsv("inventory.csv", [
       ["SKU", "Name", "On Hand", "Reserved", "Available", "Unit", "Cost (LKR)"],
@@ -195,9 +184,7 @@ export function InventoryClient({
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1>
-            Inventory
-          </h1>
+          <h1>Inventory</h1>
           <p className="text-sm text-muted-foreground">
             Track materials and the warehouses that store them.
           </p>
@@ -463,15 +450,12 @@ export function InventoryClient({
                               <Button
                                 variant="outline"
                                 size="sm"
-                                disabled={pending}
-                                onClick={() => quickReceive(item.id)}
+                                onClick={() =>
+                                  router.push("/inventory/manage/receipts")
+                                }
                               >
-                                {receivingId === item.id ? (
-                                  <Spinner data-icon="inline-start" />
-                                ) : (
-                                  <PlusIcon data-icon="inline-start" />
-                                )}
-                                +10
+                                <PlusIcon data-icon="inline-start" />
+                                Draft receipt
                               </Button>
                             </div>
                           </TableCell>

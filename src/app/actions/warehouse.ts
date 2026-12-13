@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { requireUser } from "@/lib/auth/dal";
+import { requirePermission } from "@/lib/auth/dal";
 import { buildAuditChanges, recordAudit } from "@/lib/audit";
 import {
   formatOperatingHoursSchedule,
@@ -12,6 +12,8 @@ import {
   type WarehouseFormState,
 } from "@/lib/warehouse";
 import { db } from "@/prisma/db";
+import { transaction, rows } from "@/lib/stock/db";
+import { defaults } from "@/lib/stock/ledger";
 
 function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -30,7 +32,7 @@ export async function createOperatingHours(
   _prevState: OperatingHoursFormState | undefined,
   formData: FormData,
 ): Promise<OperatingHoursFormState> {
-  const actor = await requireUser();
+  const actor = await requirePermission("inventory.manage");
 
   const name = text(formData, "name");
   const dayFrom = text(formData, "dayFrom");
@@ -124,7 +126,7 @@ export async function createWarehouse(
   _prevState: WarehouseFormState | undefined,
   formData: FormData,
 ): Promise<WarehouseFormState> {
-  const actor = await requireUser();
+  const actor = await requirePermission("inventory.manage");
 
   const warehouseName = text(formData, "warehouseName");
   const warehouseCode = text(formData, "warehouseCode").toUpperCase();
@@ -180,23 +182,33 @@ export async function createWarehouse(
     return { error: `Warehouse code ${warehouseCode} already exists.` };
   }
 
-  const warehouse = await db.orm.public.Warehouse.create({
-    warehouseName,
-    warehouseCode,
-    companyName,
-    description: description || null,
-    address,
-    city,
-    province,
-    district,
-    postalCode,
-    contactPerson,
-    contactNumber,
-    contactEmail,
-    status,
-    storageCapacity: storageCapacity || null,
-    operatingHoursId,
-    remarks: remarks || null,
+  const warehouse = await transaction(async (tx) => {
+    const fields = {
+      warehouseName,
+      warehouseCode,
+      companyName,
+      description: description || null,
+      address,
+      city,
+      province,
+      district,
+      postalCode,
+      contactPerson,
+      contactNumber,
+      contactEmail,
+      status,
+      storageCapacity: storageCapacity || null,
+      operatingHoursId,
+      remarks: remarks || null,
+    };
+    const columns = Object.keys(fields);
+    const [saved] = await rows(
+      `INSERT INTO "Warehouse" (${columns.map((c) => `"${c}"`).join(",")}) VALUES (${columns.map((_, i) => `$${i + 1}`).join(",")}) RETURNING *`,
+      Object.values(fields),
+      tx,
+    );
+    await defaults(tx, saved.id);
+    return saved;
   });
 
   await recordAudit({

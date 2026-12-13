@@ -158,3 +158,16 @@
     @apply text-sm font-medium;
   }
 }
+
+@media print {
+  [data-slot="sidebar-container"],
+  [data-slot="sidebar-gap"],
+  [data-slot="sidebar-rail"],
+  body > div > header,
+  main > header {
+    display: none !important;
+  }
+  [data-slot="sidebar-inset"] {
+    margin: 0 !important;
+  }
+}

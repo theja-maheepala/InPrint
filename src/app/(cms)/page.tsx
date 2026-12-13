@@ -27,7 +27,7 @@ export default async function DashboardPage() {
     {
       title: "Inventory",
       description: "Stock levels, shortages, and warehouse locations.",
-      href: "/inventory",
+      href: "/inventory/manage/overview",
       icon: PackageIcon,
     },
     {

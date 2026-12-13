@@ -104,7 +104,9 @@ const STATUS_SELECT_ITEMS = [
 
 function downloadCsv(name: string, rows: (string | number)[][]) {
   const quote = (v: string | number) =>
-    `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    `"${String(v)
+      .replace(/^[=+\-@]/, "'$&")
+      .replace(/"/g, '""')}"`;
   const url = URL.createObjectURL(
     new Blob([rows.map((r) => r.map(quote).join(",")).join("\n")], {
       type: "text/csv",
@@ -272,6 +274,7 @@ export function MoListClient({
   }
 
   function askDeleteOrder(order: MoListItem) {
+    if (order.status === "Completed") return;
     setDeleteError(null);
     setPendingDelete(order);
   }
@@ -343,9 +346,7 @@ export function MoListClient({
       </Dialog>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1>
-            Manufacturing
-          </h1>
+          <h1>Manufacturing</h1>
           <p className="text-sm text-muted-foreground">
             Orders, BOM master, and routing details from inventory-backed data.
           </p>
@@ -545,7 +546,9 @@ export function MoListClient({
                         className="cursor-pointer"
                         onClick={() => openOrder(order.id)}
                       >
-                        <TableCell className="font-medium">{order.mo}</TableCell>
+                        <TableCell className="font-medium">
+                          {order.mo}
+                        </TableCell>
                         <TableCell>
                           <div className="flex flex-col gap-0.5">
                             <span>{order.item}</span>
@@ -595,6 +598,7 @@ export function MoListClient({
                             <Button
                               variant="ghost"
                               size="icon-sm"
+                              disabled={order.status === "Completed"}
                               aria-label={`Delete ${order.mo}`}
                               onClick={(e) => {
                                 e.stopPropagation();

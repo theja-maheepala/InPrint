@@ -1,3 +1,4 @@
+import { NAVIGATION_PERMISSIONS } from "@/lib/workspace-navigation";
 import { Suspense } from "react";
 
 import { AppSidebar } from "@/components/cms/app-sidebar";
@@ -24,6 +25,12 @@ async function CmsShell({ children }: { children: React.ReactNode }) {
       userHasPermission(user, "audit.view_all"),
     ]);
   const canViewAudit = canViewOwnAudit || canViewAllAudit;
+  const navigationAllowed = await Promise.all(
+    NAVIGATION_PERMISSIONS.map((code) => userHasPermission(user, code)),
+  );
+  const navigationGrants = NAVIGATION_PERMISSIONS.filter(
+    (_, index) => navigationAllowed[index],
+  );
 
   return (
     <SidebarProvider>
@@ -32,8 +39,9 @@ async function CmsShell({ children }: { children: React.ReactNode }) {
         canManageUsers={canManageUsers}
         canManageRoles={canManageRoles}
         canViewAudit={canViewAudit}
+        navigationGrants={navigationGrants}
       />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-4 border-b border-border bg-header px-4">
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="h-4" />
@@ -42,17 +50,15 @@ async function CmsShell({ children }: { children: React.ReactNode }) {
             <ThemeToggle />
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col gap-6 p-4 md:p-6">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );
 }
 
-export default function CmsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function CmsLayout({ children }: { children: React.ReactNode }) {
   return (
     <Suspense
       fallback={

@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InPrint
 
-## Getting Started
+A Next.js and PostgreSQL manufacturing, inventory and warehouse application.
 
-First, run the development server:
-
-```bash
+```sh
+npm ci
+# Configure DATABASE_URL and SESSION_SECRET in .env using .env.example.
+npm run seed:admin
+npx --no-install prisma db migrate --yes
+npm run inventory:init
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the local app](http://localhost:3000). Inventory opens the inventory workspace; the original material register remains available to users who can view costs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+See [inventory setup, workflows, permissions and integration boundaries](docs/inventory.md) for migrations, operating instructions, acceptance checks, replenishment scheduling, backup/restore and deployment limitations.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run test:inventory
+npx --no-install tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+See [the Prisma 8 project guide](prisma-8.md) before changing the contract or migrations, and read the installed Next.js docs referenced by `AGENTS.md` before changing application behavior.
 
-To learn more about Next.js, take a look at the following resources:
+## Manufacturing workspace
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `/manufacturing/manage/overview` for approved BOM/routing revisions, controlled manufacturing orders, work-order timing, partial production, quality-held stock release, capacity planning, MPS, subcontracting, maintenance, engineering changes, documents and reports. See [the manufacturing guide](docs/manufacturing.md) for setup, permissions, workflow, costing, validation and current boundaries.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run manufacturing:init
+npm run test:manufacturing
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Apply the checked-in migration packages before initialization. Manufacturing document storage at `data/production-documents` must be persisted and backed up with the database.

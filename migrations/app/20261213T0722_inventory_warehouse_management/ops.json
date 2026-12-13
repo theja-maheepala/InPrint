@@ -1,0 +1,3964 @@
+[
+  {
+    "id": "table.InventoryBatch",
+    "label": "Create table \"InventoryBatch\"",
+    "summary": "Creates table \"InventoryBatch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryBatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryBatch\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryBatch\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryBatch\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryBatch\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryBatch\" (\n  \"completedAt\" timestamptz(3),\n  \"id\" SERIAL NOT NULL,\n  \"reference\" text NOT NULL,\n  \"responsibleId\" int4,\n  \"scheduledDate\" timestamptz(3) NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  \"type\" text DEFAULT 'Batch' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryBatch\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryBatch\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryBatch\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryCostLayer",
+    "label": "Create table \"InventoryCostLayer\"",
+    "summary": "Creates table \"InventoryCostLayer\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryCostLayer"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryCostLayer\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryCostLayer\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryCostLayer\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryCostLayer\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryCostLayer\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"moveLineId\" int4 NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"remaining\" numeric NOT NULL,\n  \"unitCost\" numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryCostLayer\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryCostLayer\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryCostLayer\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryEvent",
+    "label": "Create table \"InventoryEvent\"",
+    "summary": "Creates table \"InventoryEvent\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryEvent"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryEvent\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryEvent\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryEvent\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryEvent\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryEvent\" (\n  \"action\" text NOT NULL,\n  \"actorId\" int4 NOT NULL,\n  \"actorName\" text NOT NULL,\n  \"after\" text,\n  \"before\" text,\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"entity\" text NOT NULL,\n  \"entityId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryEvent\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryEvent\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryEvent\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryLandedCost",
+    "label": "Create table \"InventoryLandedCost\"",
+    "summary": "Creates table \"InventoryLandedCost\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryLandedCost"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryLandedCost\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryLandedCost\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryLandedCost\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryLandedCost\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryLandedCost\" (\n  \"allocations\" text,\n  \"amount\" numeric NOT NULL,\n  \"currency\" text DEFAULT 'LKR' NOT NULL,\n  \"expenseType\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"method\" text DEFAULT 'By Quantity' NOT NULL,\n  \"receiptId\" int4 NOT NULL,\n  \"reference\" text NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryLandedCost\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryLandedCost\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryLandedCost\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryLot",
+    "label": "Create table \"InventoryLot\"",
+    "summary": "Creates table \"InventoryLot\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryLot"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryLot\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryLot\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryLot\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryLot\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryLot\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"alertDate\" timestamptz(3),\n  \"bestBeforeDate\" timestamptz(3),\n  \"expirationDate\" timestamptz(3),\n  \"id\" SERIAL NOT NULL,\n  \"kind\" text DEFAULT 'Lot' NOT NULL,\n  \"manufacturingDate\" timestamptz(3),\n  \"number\" text NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"receiptReference\" text,\n  \"remarks\" text,\n  \"removalDate\" timestamptz(3),\n  \"supplier\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryLot\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryLot\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryLot\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryPackage",
+    "label": "Create table \"InventoryPackage\"",
+    "summary": "Creates table \"InventoryPackage\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryPackage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryPackage\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryPackage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryPackage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryPackage\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryPackage\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"barcode\" text,\n  \"id\" SERIAL NOT NULL,\n  \"locationId\" int4 NOT NULL,\n  \"reference\" text NOT NULL,\n  \"type\" text DEFAULT 'Box' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryPackage\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryPackage\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryPackage\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryPackaging",
+    "label": "Create table \"InventoryPackaging\"",
+    "summary": "Creates table \"InventoryPackaging\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryPackaging"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryPackaging\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryPackaging\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryPackaging\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryPackaging\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryPackaging\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"barcode\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryPackaging\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryPackaging\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryPackaging\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryProcurement",
+    "label": "Create table \"InventoryProcurement\"",
+    "summary": "Creates table \"InventoryProcurement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryProcurement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryProcurement\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryProcurement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryProcurement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryProcurement\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryProcurement\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"reference\" text NOT NULL,\n  \"ruleId\" int4 NOT NULL,\n  \"status\" text DEFAULT 'Draft' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryProcurement\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryProcurement\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryProcurement\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryQuant",
+    "label": "Create table \"InventoryQuant\"",
+    "summary": "Creates table \"InventoryQuant\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryQuant"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryQuant\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryQuant\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryQuant\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryQuant\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryQuant\" (\n  \"id\" SERIAL NOT NULL,\n  \"locationId\" int4 NOT NULL,\n  \"lotId\" int4 DEFAULT 0 NOT NULL,\n  \"owner\" text DEFAULT 'Company' NOT NULL,\n  \"packageId\" int4 DEFAULT 0 NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"quantity\" numeric DEFAULT '0'::numeric NOT NULL,\n  \"reserved\" numeric DEFAULT '0'::numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryQuant\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryQuant\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryQuant\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryReorderRule",
+    "label": "Create table \"InventoryReorderRule\"",
+    "summary": "Creates table \"InventoryReorderRule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryReorderRule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryReorderRule\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryReorderRule\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryReorderRule\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryReorderRule\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryReorderRule\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"leadDays\" int4 DEFAULT 0 NOT NULL,\n  \"locationId\" int4 NOT NULL,\n  \"maxQty\" numeric NOT NULL,\n  \"minQty\" numeric NOT NULL,\n  \"multipleQty\" numeric DEFAULT '1'::numeric NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"route\" text DEFAULT 'Buy' NOT NULL,\n  \"vendor\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryReorderRule\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryReorderRule\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryReorderRule\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryReservation",
+    "label": "Create table \"InventoryReservation\"",
+    "summary": "Creates table \"InventoryReservation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryReservation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryReservation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryReservation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryReservation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryReservation\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryReservation\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"moveId\" int4,\n  \"quantId\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"reference\" text NOT NULL,\n  \"status\" text DEFAULT 'Active' NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryReservation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryReservation\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryReservation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryRoute",
+    "label": "Create table \"InventoryRoute\"",
+    "summary": "Creates table \"InventoryRoute\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryRoute"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryRoute\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryRoute\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryRoute\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryRoute\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryRoute\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"categoryId\" int4,\n  \"code\" text NOT NULL,\n  \"description\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"productId\" int4,\n  \"warehouseId\" int4,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryRoute\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryRoute\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryRoute\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryRouteRule",
+    "label": "Create table \"InventoryRouteRule\"",
+    "summary": "Creates table \"InventoryRouteRule\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryRouteRule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryRouteRule\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryRouteRule\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryRouteRule\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryRouteRule\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryRouteRule\" (\n  \"action\" text NOT NULL,\n  \"destinationId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"operationType\" text DEFAULT 'Transfer' NOT NULL,\n  \"procurementMethod\" text DEFAULT 'Stock' NOT NULL,\n  \"routeId\" int4 NOT NULL,\n  \"sequence\" int4 DEFAULT 10 NOT NULL,\n  \"sourceId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryRouteRule\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryRouteRule\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryRouteRule\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventorySetting",
+    "label": "Create table \"InventorySetting\"",
+    "summary": "Creates table \"InventorySetting\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventorySetting"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventorySetting\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventorySetting\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventorySetting\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventorySetting\"",
+        "sql": "CREATE TABLE \"public\".\"InventorySetting\" (\n  \"id\" SERIAL NOT NULL,\n  \"key\" text NOT NULL,\n  \"value\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventorySetting\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventorySetting\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventorySetting\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.InventoryValuationEntry",
+    "label": "Create table \"InventoryValuationEntry\"",
+    "summary": "Creates table \"InventoryValuationEntry\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "InventoryValuationEntry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"InventoryValuationEntry\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryValuationEntry\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"InventoryValuationEntry\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"InventoryValuationEntry\"",
+        "sql": "CREATE TABLE \"public\".\"InventoryValuationEntry\" (\n  \"createdAt\" timestamptz(3) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"method\" text NOT NULL,\n  \"moveLineId\" int4 NOT NULL,\n  \"productId\" int4 NOT NULL,\n  \"quantity\" numeric NOT NULL,\n  \"value\" numeric NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"InventoryValuationEntry\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"InventoryValuationEntry\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"InventoryValuationEntry\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.active",
+    "label": "Add column \"active\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "active",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"active\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "active"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"active\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"active\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"active\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"active\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "active"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"active\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"active\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "active",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"active\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "active",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.attributes",
+    "label": "Add column \"attributes\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "attributes",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"attributes\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "attributes"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"attributes\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"attributes\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"attributes\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"attributes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "attributes"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"attributes\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"attributes\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "attributes",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.goodsType",
+    "label": "Add column \"goodsType\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "goodsType",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"goodsType\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "goodsType"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"goodsType\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"goodsType\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"goodsType\" text DEFAULT 'Goods' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"goodsType\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "goodsType"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"goodsType\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"goodsType\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "goodsType",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"goodsType\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "goodsType",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.imageUrl",
+    "label": "Add column \"imageUrl\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "imageUrl",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"imageUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "imageUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"imageUrl\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"imageUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"imageUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"imageUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "imageUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"imageUrl\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"imageUrl\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "imageUrl",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.notes",
+    "label": "Add column \"notes\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "notes",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"notes\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "notes"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"notes\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"notes\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"notes\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"notes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "notes"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"notes\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"notes\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "notes",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.purchaseEnabled",
+    "label": "Add column \"purchaseEnabled\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "purchaseEnabled",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"purchaseEnabled\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseEnabled"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"purchaseEnabled\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"purchaseEnabled\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"purchaseEnabled\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"purchaseEnabled\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseEnabled"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"purchaseEnabled\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"purchaseEnabled\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseEnabled",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"purchaseEnabled\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseEnabled",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.purchaseUomId",
+    "label": "Add column \"purchaseUomId\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "purchaseUomId",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"purchaseUomId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseUomId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"purchaseUomId\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"purchaseUomId\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"purchaseUomId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"purchaseUomId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseUomId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"purchaseUomId\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"purchaseUomId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "purchaseUomId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.salesEnabled",
+    "label": "Add column \"salesEnabled\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "salesEnabled",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"salesEnabled\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "salesEnabled"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"salesEnabled\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"salesEnabled\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"salesEnabled\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"salesEnabled\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "salesEnabled"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"salesEnabled\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"salesEnabled\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "salesEnabled",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"salesEnabled\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "salesEnabled",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.templateId",
+    "label": "Add column \"templateId\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "templateId",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"templateId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "templateId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"templateId\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"templateId\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"templateId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"templateId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "templateId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"templateId\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"templateId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "templateId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Product.tracking",
+    "label": "Add column \"tracking\" to \"Product\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "tracking",
+        "table": "Product"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"tracking\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "tracking"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"tracking\" on \"Product\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"tracking\"",
+        "sql": "ALTER TABLE \"public\".\"Product\" ADD COLUMN \"tracking\" text DEFAULT 'None' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"tracking\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "tracking"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"tracking\" on \"Product\""
+        }
+      },
+      {
+        "description": "verify column \"tracking\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "tracking",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"tracking\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Product",
+          "tracking",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.active",
+    "label": "Add column \"active\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "active",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"active\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "active"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"active\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"active\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"active\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"active\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "active"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"active\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"active\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "active",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"active\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "active",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.code",
+    "label": "Add column \"code\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "code",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"code\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "code"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"code\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"code\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"code\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"code\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "code"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"code\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"code\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "code",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.costingMethod",
+    "label": "Add column \"costingMethod\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "costingMethod",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"costingMethod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "costingMethod"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"costingMethod\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"costingMethod\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"costingMethod\" text DEFAULT 'Standard Cost' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"costingMethod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "costingMethod"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"costingMethod\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"costingMethod\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "costingMethod",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"costingMethod\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "costingMethod",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.description",
+    "label": "Add column \"description\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "description",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"description\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "description"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"description\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"description\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"description\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"description\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "description"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"description\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"description\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "description",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.parentId",
+    "label": "Add column \"parentId\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "parentId",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"parentId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "parentId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"parentId\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"parentId\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"parentId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"parentId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "parentId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"parentId\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"parentId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "parentId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.ProductCategory.valuationMethod",
+    "label": "Add column \"valuationMethod\" to \"ProductCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "valuationMethod",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"valuationMethod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "valuationMethod"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"valuationMethod\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"valuationMethod\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD COLUMN \"valuationMethod\" text DEFAULT 'Manual' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"valuationMethod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "valuationMethod"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"valuationMethod\" on \"ProductCategory\""
+        }
+      },
+      {
+        "description": "verify column \"valuationMethod\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "valuationMethod",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"valuationMethod\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "ProductCategory",
+          "valuationMethod",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.active",
+    "label": "Add column \"active\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "active",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"active\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "active"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"active\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"active\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"active\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"active\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "active"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"active\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"active\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "active",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"active\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "active",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.capacity",
+    "label": "Add column \"capacity\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "capacity",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"capacity\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacity"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"capacity\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"capacity\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"capacity\" numeric DEFAULT '0'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"capacity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacity"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"capacity\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"capacity\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacity",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"capacity\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacity",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.capacityUomId",
+    "label": "Add column \"capacityUomId\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "capacityUomId",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"capacityUomId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacityUomId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"capacityUomId\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"capacityUomId\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"capacityUomId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"capacityUomId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacityUomId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"capacityUomId\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"capacityUomId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "capacityUomId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.code",
+    "label": "Add column \"code\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "code",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"code\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "code"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"code\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"code\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"code\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"code\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "code"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"code\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"code\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "code",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.locationType",
+    "label": "Add column \"locationType\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "locationType",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"locationType\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "locationType"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"locationType\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"locationType\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"locationType\" text DEFAULT 'Internal' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"locationType\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "locationType"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"locationType\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"locationType\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "locationType",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"locationType\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "locationType",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockLocation.parentId",
+    "label": "Add column \"parentId\" to \"StockLocation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "parentId",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"parentId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "parentId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"parentId\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"parentId\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD COLUMN \"parentId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"parentId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "parentId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"parentId\" on \"StockLocation\""
+        }
+      },
+      {
+        "description": "verify column \"parentId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockLocation",
+          "parentId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.batchId",
+    "label": "Add column \"batchId\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "batchId",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"batchId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "batchId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"batchId\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"batchId\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"batchId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"batchId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "batchId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"batchId\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"batchId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "batchId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.completedAt",
+    "label": "Add column \"completedAt\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "completedAt",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"completedAt\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "completedAt"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"completedAt\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"completedAt\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"completedAt\" timestamptz(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"completedAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "completedAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"completedAt\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"completedAt\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "completedAt",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.origin",
+    "label": "Add column \"origin\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "origin",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"origin\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "origin"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"origin\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"origin\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"origin\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"origin\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "origin"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"origin\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"origin\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "origin",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.partner",
+    "label": "Add column \"partner\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "partner",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"partner\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "partner"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"partner\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"partner\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"partner\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"partner\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "partner"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"partner\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"partner\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "partner",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.remarks",
+    "label": "Add column \"remarks\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "remarks",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"remarks\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "remarks"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"remarks\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"remarks\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"remarks\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"remarks\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "remarks"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"remarks\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"remarks\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "remarks",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.responsibleId",
+    "label": "Add column \"responsibleId\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "responsibleId",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"responsibleId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "responsibleId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"responsibleId\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"responsibleId\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"responsibleId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"responsibleId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "responsibleId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"responsibleId\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"responsibleId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "responsibleId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMove.returnOfId",
+    "label": "Add column \"returnOfId\" to \"StockMove\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "returnOfId",
+        "table": "StockMove"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"returnOfId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "returnOfId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"returnOfId\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"returnOfId\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"returnOfId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"returnOfId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "returnOfId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"returnOfId\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"returnOfId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "returnOfId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMoveLine.lotId",
+    "label": "Add column \"lotId\" to \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "lotId",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"lotId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "lotId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"lotId\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"lotId\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\" ADD COLUMN \"lotId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"lotId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "lotId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"lotId\" on \"StockMoveLine\""
+        }
+      },
+      {
+        "description": "verify column \"lotId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "lotId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMoveLine.owner",
+    "label": "Add column \"owner\" to \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "owner",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"owner\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "owner"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"owner\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"owner\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\" ADD COLUMN \"owner\" text DEFAULT 'Company' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"owner\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "owner"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"owner\" on \"StockMoveLine\""
+        }
+      },
+      {
+        "description": "verify column \"owner\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "owner",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"owner\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "owner",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMoveLine.packageId",
+    "label": "Add column \"packageId\" to \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "packageId",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"packageId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "packageId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"packageId\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"packageId\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\" ADD COLUMN \"packageId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"packageId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "packageId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"packageId\" on \"StockMoveLine\""
+        }
+      },
+      {
+        "description": "verify column \"packageId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "packageId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMoveLine.plannedQuantity",
+    "label": "Add column \"plannedQuantity\" to \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "plannedQuantity",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"plannedQuantity\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "plannedQuantity"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"plannedQuantity\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"plannedQuantity\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\" ADD COLUMN \"plannedQuantity\" numeric DEFAULT '0'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"plannedQuantity\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "plannedQuantity"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"plannedQuantity\" on \"StockMoveLine\""
+        }
+      },
+      {
+        "description": "verify column \"plannedQuantity\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "plannedQuantity",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"plannedQuantity\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "plannedQuantity",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.StockMoveLine.unitCost",
+    "label": "Add column \"unitCost\" to \"StockMoveLine\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "unitCost",
+        "table": "StockMoveLine"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"unitCost\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "unitCost"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"unitCost\" on \"StockMoveLine\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"unitCost\"",
+        "sql": "ALTER TABLE \"public\".\"StockMoveLine\" ADD COLUMN \"unitCost\" numeric DEFAULT '0'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"unitCost\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "unitCost"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"unitCost\" on \"StockMoveLine\""
+        }
+      },
+      {
+        "description": "verify column \"unitCost\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "unitCost",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"unitCost\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMoveLine",
+          "unitCost",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.UnitOfMeasure.active",
+    "label": "Add column \"active\" to \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "active",
+        "table": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"active\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "active"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"active\" on \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"active\"",
+        "sql": "ALTER TABLE \"public\".\"UnitOfMeasure\" ADD COLUMN \"active\" bool DEFAULT true NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"active\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "active"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"active\" on \"UnitOfMeasure\""
+        }
+      },
+      {
+        "description": "verify column \"active\" has type \"boolean\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "active",
+          "boolean"
+        ]
+      },
+      {
+        "description": "verify column \"active\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "active",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.UnitOfMeasure.category",
+    "label": "Add column \"category\" to \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category",
+        "table": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "category"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"category\" on \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"category\"",
+        "sql": "ALTER TABLE \"public\".\"UnitOfMeasure\" ADD COLUMN \"category\" text DEFAULT 'Units' NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "category"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"category\" on \"UnitOfMeasure\""
+        }
+      },
+      {
+        "description": "verify column \"category\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "category",
+          "text"
+        ]
+      },
+      {
+        "description": "verify column \"category\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "category",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.UnitOfMeasure.conversionFactor",
+    "label": "Add column \"conversionFactor\" to \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "conversionFactor",
+        "table": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"conversionFactor\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "conversionFactor"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"conversionFactor\" on \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"conversionFactor\"",
+        "sql": "ALTER TABLE \"public\".\"UnitOfMeasure\" ADD COLUMN \"conversionFactor\" numeric DEFAULT '1'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"conversionFactor\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "conversionFactor"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"conversionFactor\" on \"UnitOfMeasure\""
+        }
+      },
+      {
+        "description": "verify column \"conversionFactor\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "conversionFactor",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"conversionFactor\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "conversionFactor",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.UnitOfMeasure.referenceId",
+    "label": "Add column \"referenceId\" to \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "referenceId",
+        "table": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"referenceId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "referenceId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"referenceId\" on \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"referenceId\"",
+        "sql": "ALTER TABLE \"public\".\"UnitOfMeasure\" ADD COLUMN \"referenceId\" int4"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"referenceId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "referenceId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"referenceId\" on \"UnitOfMeasure\""
+        }
+      },
+      {
+        "description": "verify column \"referenceId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "referenceId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.UnitOfMeasure.rounding",
+    "label": "Add column \"rounding\" to \"UnitOfMeasure\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "rounding",
+        "table": "UnitOfMeasure"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"rounding\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "rounding"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"rounding\" on \"UnitOfMeasure\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"rounding\"",
+        "sql": "ALTER TABLE \"public\".\"UnitOfMeasure\" ADD COLUMN \"rounding\" numeric DEFAULT '0.001'::numeric NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"rounding\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "rounding"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"rounding\" on \"UnitOfMeasure\""
+        }
+      },
+      {
+        "description": "verify column \"rounding\" has type \"numeric\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "rounding",
+          "numeric"
+        ]
+      },
+      {
+        "description": "verify column \"rounding\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "UnitOfMeasure",
+          "rounding",
+          "NO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.StockMove.scheduledDate",
+    "label": "Add column scheduledDate to StockMove",
+    "summary": "Adds column scheduledDate to table StockMove",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "StockMove"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"scheduledDate\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "scheduledDate"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"scheduledDate\" on \"StockMove\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"scheduledDate\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ADD COLUMN \"scheduledDate\" timestamptz(3) DEFAULT ('epoch') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"scheduledDate\"",
+        "sql": "ALTER TABLE \"public\".\"StockMove\" ALTER COLUMN \"scheduledDate\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"scheduledDate\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "scheduledDate"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"scheduledDate\" on \"StockMove\""
+        }
+      },
+      {
+        "description": "verify column \"scheduledDate\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "scheduledDate",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"scheduledDate\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "scheduledDate"
+        ]
+      },
+      {
+        "description": "verify column \"scheduledDate\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "StockMove",
+          "scheduledDate",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryBatch.InventoryBatch_reference_key",
+    "label": "Add unique constraint on \"InventoryBatch\" (reference)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryBatch_reference_key",
+        "table": "InventoryBatch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryBatch_reference_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryBatch_reference_key",
+          "public",
+          "\"public\".\"InventoryBatch\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryBatch_reference_key\" on \"InventoryBatch\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryBatch_reference_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryBatch\" ADD CONSTRAINT \"InventoryBatch_reference_key\" UNIQUE (\"reference\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryBatch_reference_key\" exists on (reference)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryBatch_reference_key",
+          "public",
+          "\"public\".\"InventoryBatch\"",
+          "u",
+          "[\"reference\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryLandedCost.InventoryLandedCost_reference_key",
+    "label": "Add unique constraint on \"InventoryLandedCost\" (reference)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryLandedCost_reference_key",
+        "table": "InventoryLandedCost"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryLandedCost_reference_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryLandedCost_reference_key",
+          "public",
+          "\"public\".\"InventoryLandedCost\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryLandedCost_reference_key\" on \"InventoryLandedCost\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryLandedCost_reference_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryLandedCost\" ADD CONSTRAINT \"InventoryLandedCost_reference_key\" UNIQUE (\"reference\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryLandedCost_reference_key\" exists on (reference)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryLandedCost_reference_key",
+          "public",
+          "\"public\".\"InventoryLandedCost\"",
+          "u",
+          "[\"reference\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryLot.InventoryLot_productId_number_key",
+    "label": "Add unique constraint on \"InventoryLot\" (productId, number)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryLot_productId_number_key",
+        "table": "InventoryLot"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryLot_productId_number_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryLot_productId_number_key",
+          "public",
+          "\"public\".\"InventoryLot\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryLot_productId_number_key\" on \"InventoryLot\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryLot_productId_number_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryLot\" ADD CONSTRAINT \"InventoryLot_productId_number_key\" UNIQUE (\"productId\", \"number\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryLot_productId_number_key\" exists on (productId, number)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryLot_productId_number_key",
+          "public",
+          "\"public\".\"InventoryLot\"",
+          "u",
+          "[\"productId\",\"number\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryPackage.InventoryPackage_barcode_key",
+    "label": "Add unique constraint on \"InventoryPackage\" (barcode)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryPackage_barcode_key",
+        "table": "InventoryPackage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryPackage_barcode_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryPackage_barcode_key",
+          "public",
+          "\"public\".\"InventoryPackage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryPackage_barcode_key\" on \"InventoryPackage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryPackage_barcode_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryPackage\" ADD CONSTRAINT \"InventoryPackage_barcode_key\" UNIQUE (\"barcode\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryPackage_barcode_key\" exists on (barcode)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryPackage_barcode_key",
+          "public",
+          "\"public\".\"InventoryPackage\"",
+          "u",
+          "[\"barcode\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryPackage.InventoryPackage_reference_key",
+    "label": "Add unique constraint on \"InventoryPackage\" (reference)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryPackage_reference_key",
+        "table": "InventoryPackage"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryPackage_reference_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryPackage_reference_key",
+          "public",
+          "\"public\".\"InventoryPackage\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryPackage_reference_key\" on \"InventoryPackage\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryPackage_reference_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryPackage\" ADD CONSTRAINT \"InventoryPackage_reference_key\" UNIQUE (\"reference\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryPackage_reference_key\" exists on (reference)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryPackage_reference_key",
+          "public",
+          "\"public\".\"InventoryPackage\"",
+          "u",
+          "[\"reference\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryPackaging.InventoryPackaging_barcode_key",
+    "label": "Add unique constraint on \"InventoryPackaging\" (barcode)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryPackaging_barcode_key",
+        "table": "InventoryPackaging"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryPackaging_barcode_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryPackaging_barcode_key",
+          "public",
+          "\"public\".\"InventoryPackaging\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryPackaging_barcode_key\" on \"InventoryPackaging\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryPackaging_barcode_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryPackaging\" ADD CONSTRAINT \"InventoryPackaging_barcode_key\" UNIQUE (\"barcode\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryPackaging_barcode_key\" exists on (barcode)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryPackaging_barcode_key",
+          "public",
+          "\"public\".\"InventoryPackaging\"",
+          "u",
+          "[\"barcode\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryProcurement.InventoryProcurement_reference_key",
+    "label": "Add unique constraint on \"InventoryProcurement\" (reference)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryProcurement_reference_key",
+        "table": "InventoryProcurement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryProcurement_reference_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryProcurement_reference_key",
+          "public",
+          "\"public\".\"InventoryProcurement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryProcurement_reference_key\" on \"InventoryProcurement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryProcurement_reference_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryProcurement\" ADD CONSTRAINT \"InventoryProcurement_reference_key\" UNIQUE (\"reference\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryProcurement_reference_key\" exists on (reference)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryProcurement_reference_key",
+          "public",
+          "\"public\".\"InventoryProcurement\"",
+          "u",
+          "[\"reference\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryQuant.InventoryQuant_productId_locationId_lotId_packageId_owner_key",
+    "label": "Add unique constraint on \"InventoryQuant\" (productId, locationId, lotId, packageId, owner)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryQuant_productId_locationId_lotId_packageId_owner_key",
+        "table": "InventoryQuant"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryQuant_productId_locationId_lotId_packageId_owner_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryQuant_productId_locationId_lotId_packageId_owner_key",
+          "public",
+          "\"public\".\"InventoryQuant\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryQuant_productId_locationId_lotId_packageId_owner_key\" on \"InventoryQuant\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryQuant_productId_locationId_lotId_packageId_owner_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryQuant\" ADD CONSTRAINT \"InventoryQuant_productId_locationId_lotId_packageId_owner_key\" UNIQUE (\"productId\", \"locationId\", \"lotId\", \"packageId\", \"owner\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryQuant_productId_locationId_lotId_packageId_owner_key\" exists on (productId, locationId, lotId, packageId, owner)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryQuant_productId_locationId_lotId_packageId_owner_key",
+          "public",
+          "\"public\".\"InventoryQuant\"",
+          "u",
+          "[\"productId\",\"locationId\",\"lotId\",\"packageId\",\"owner\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryReorderRule.InventoryReorderRule_productId_locationId_key",
+    "label": "Add unique constraint on \"InventoryReorderRule\" (productId, locationId)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryReorderRule_productId_locationId_key",
+        "table": "InventoryReorderRule"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryReorderRule_productId_locationId_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryReorderRule_productId_locationId_key",
+          "public",
+          "\"public\".\"InventoryReorderRule\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryReorderRule_productId_locationId_key\" on \"InventoryReorderRule\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryReorderRule_productId_locationId_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryReorderRule\" ADD CONSTRAINT \"InventoryReorderRule_productId_locationId_key\" UNIQUE (\"productId\", \"locationId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryReorderRule_productId_locationId_key\" exists on (productId, locationId)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryReorderRule_productId_locationId_key",
+          "public",
+          "\"public\".\"InventoryReorderRule\"",
+          "u",
+          "[\"productId\",\"locationId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventoryRoute.InventoryRoute_code_key",
+    "label": "Add unique constraint on \"InventoryRoute\" (code)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventoryRoute_code_key",
+        "table": "InventoryRoute"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventoryRoute_code_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventoryRoute_code_key",
+          "public",
+          "\"public\".\"InventoryRoute\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventoryRoute_code_key\" on \"InventoryRoute\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventoryRoute_code_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventoryRoute\" ADD CONSTRAINT \"InventoryRoute_code_key\" UNIQUE (\"code\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventoryRoute_code_key\" exists on (code)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventoryRoute_code_key",
+          "public",
+          "\"public\".\"InventoryRoute\"",
+          "u",
+          "[\"code\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.InventorySetting.InventorySetting_key_key",
+    "label": "Add unique constraint on \"InventorySetting\" (key)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "InventorySetting_key_key",
+        "table": "InventorySetting"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"InventorySetting_key_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "InventorySetting_key_key",
+          "public",
+          "\"public\".\"InventorySetting\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"InventorySetting_key_key\" on \"InventorySetting\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"InventorySetting_key_key\"",
+        "sql": "ALTER TABLE \"public\".\"InventorySetting\" ADD CONSTRAINT \"InventorySetting_key_key\" UNIQUE (\"key\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"InventorySetting_key_key\" exists on (key)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "InventorySetting_key_key",
+          "public",
+          "\"public\".\"InventorySetting\"",
+          "u",
+          "[\"key\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.ProductCategory.ProductCategory_code_key",
+    "label": "Add unique constraint on \"ProductCategory\" (code)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "ProductCategory_code_key",
+        "table": "ProductCategory"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"ProductCategory_code_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "ProductCategory_code_key",
+          "public",
+          "\"public\".\"ProductCategory\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"ProductCategory_code_key\" on \"ProductCategory\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"ProductCategory_code_key\"",
+        "sql": "ALTER TABLE \"public\".\"ProductCategory\" ADD CONSTRAINT \"ProductCategory_code_key\" UNIQUE (\"code\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"ProductCategory_code_key\" exists on (code)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "ProductCategory_code_key",
+          "public",
+          "\"public\".\"ProductCategory\"",
+          "u",
+          "[\"code\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.StockLocation.StockLocation_code_key",
+    "label": "Add unique constraint on \"StockLocation\" (code)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "StockLocation_code_key",
+        "table": "StockLocation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"StockLocation_code_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "StockLocation_code_key",
+          "public",
+          "\"public\".\"StockLocation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"StockLocation_code_key\" on \"StockLocation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"StockLocation_code_key\"",
+        "sql": "ALTER TABLE \"public\".\"StockLocation\" ADD CONSTRAINT \"StockLocation_code_key\" UNIQUE (\"code\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"StockLocation_code_key\" exists on (code)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "StockLocation_code_key",
+          "public",
+          "\"public\".\"StockLocation\"",
+          "u",
+          "[\"code\"]"
+        ]
+      }
+    ]
+  }
+]

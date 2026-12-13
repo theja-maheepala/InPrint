@@ -8,7 +8,14 @@
     "start": "next start",
     "lint": "eslint",
     "contract:emit": "prisma contract emit",
-    "seed:admin": "node --experimental-strip-types --env-file=.env scripts/seed-admin.ts"
+    "seed:admin": "node --experimental-strip-types --env-file=.env scripts/seed-admin.ts",
+    "inventory:init": "node --conditions=react-server --env-file=.env scripts/stock-tool.mjs init",
+    "test:inventory": "node --conditions=react-server --env-file=.env scripts/stock-tool.mjs test",
+    "database:backup": "node scripts/backup-database.mjs",
+    "database:restore": "node scripts/restore-database.mjs",
+    "inventory:replenish": "node --conditions=react-server --env-file=.env scripts/stock-tool.mjs replenish",
+    "manufacturing:init": "node --conditions=react-server --env-file=.env scripts/stock-tool.mjs production-init",
+    "test:manufacturing": "node --conditions=react-server --env-file=.env scripts/stock-tool.mjs production-test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -21,6 +28,7 @@
     "@prisma/orm-toolchain": "^8.0.0-rc.28",
     "@types/pg": "^8.23.1",
     "bcryptjs": "^3.0.3",
+    "bwip-js": "^4.11.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
@@ -42,6 +50,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "prisma": "^8.0.0-rc.40",

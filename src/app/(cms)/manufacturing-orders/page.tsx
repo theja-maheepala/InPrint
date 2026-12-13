@@ -1,12 +1,9 @@
 import { connection } from "next/server";
 
 import { MoListClient } from "@/components/manufacturing/mo-list-client";
-import { requireUser } from "@/lib/auth/dal";
+import { requirePermission } from "@/lib/auth/dal";
 import { toNumber } from "@/lib/inventory";
-import {
-  stockAvailableForLine,
-  type MoListItem,
-} from "@/lib/manufacturing";
+import { stockAvailableForLine, type MoListItem } from "@/lib/manufacturing";
 import {
   loadBomMasterRows,
   loadRoutingMasterRows,
@@ -17,7 +14,7 @@ import { db } from "@/prisma/db";
 export const instant = false;
 
 export default async function ManufacturingOrdersPage() {
-  await requireUser();
+  await requirePermission("manufacturing.view");
   await connection();
 
   const [{ finishedGoods, components }, rows, bomMaster, routingMaster] =

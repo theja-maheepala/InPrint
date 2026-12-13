@@ -1,8 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { cn } from "cn";
+import { Collapsible } from "@base-ui/react/collapsible";
+import {
+  inventoryNavigation,
+  manufacturingNavigation,
+  type NavigationGroup,
+} from "@/lib/workspace-navigation";
 import { usePathname } from "next/navigation";
 import {
+  ChevronRightIcon,
   ClipboardListIcon,
   HistoryIcon,
   LayoutDashboardIcon,
@@ -14,10 +23,7 @@ import {
 
 import { logout } from "@/app/actions/auth";
 import { BrandLogo } from "@/components/cms/brand-logo";
-import {
-  Avatar,
-  AvatarFallback,
-} from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,20 +44,13 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
 import type { AuthUser } from "@/lib/auth/dal";
-
-const baseNav = [
-  { title: "Dashboard", href: "/", icon: LayoutDashboardIcon },
-  { title: "Inventory", href: "/inventory", icon: PackageIcon },
-  {
-    title: "Manufacturing",
-    href: "/manufacturing-orders",
-    icon: ClipboardListIcon,
-  },
-] as const;
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -100,25 +99,100 @@ function SidebarBrand() {
   );
 }
 
+function ModuleNavigation({
+  title,
+  icon: Icon,
+  groups,
+  active,
+  pathname,
+}: {
+  title: string;
+  icon: typeof PackageIcon;
+  groups: NavigationGroup[];
+  active: boolean;
+  pathname: string;
+}) {
+  const { state, isMobile, setOpen, setOpenMobile } = useSidebar();
+  const [expanded, setExpanded] = useState(active);
+  const activeHref = groups
+    .flatMap((group) => group.items)
+    .filter((item) => isActivePath(pathname, item.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  return (
+    <Collapsible.Root
+      open={expanded}
+      onOpenChange={(next) =>
+        setExpanded(!isMobile && state === "collapsed" ? true : next)
+      }
+      render={<SidebarMenuItem />}
+    >
+      <Collapsible.Trigger
+        render={<SidebarMenuButton tooltip={title} isActive={active} />}
+        onClick={() => {
+          if (!isMobile && state === "collapsed") setOpen(true);
+        }}
+      >
+        <Icon />
+        <span>{title}</span>
+        <ChevronRightIcon
+          className={cn(
+            "ml-auto transition-transform",
+            expanded && "rotate-90",
+          )}
+        />
+      </Collapsible.Trigger>
+      <Collapsible.Panel>
+        <SidebarMenuSub aria-label={`${title} sections`}>
+          {groups.map((group, index) => (
+            <SidebarMenuSubItem key={group.title || index}>
+              {group.title && (
+                <p className="px-2 pt-3 pb-1 text-xs font-medium text-sidebar-foreground/60">
+                  {group.title}
+                </p>
+              )}
+              <SidebarMenu className="gap-0.5">
+                {group.items.map((item) => (
+                  <SidebarMenuSubItem key={item.href}>
+                    <SidebarMenuSubButton
+                      render={<Link href={item.href} />}
+                      isActive={item.href === activeHref}
+                      aria-current={
+                        item.href === activeHref ? "page" : undefined
+                      }
+                      onClick={() => {
+                        if (isMobile) setOpenMobile(false);
+                      }}
+                    >
+                      <span>{item.title}</span>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                ))}
+              </SidebarMenu>
+            </SidebarMenuSubItem>
+          ))}
+        </SidebarMenuSub>
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  );
+}
+
 export function AppSidebar({
   user,
   canManageUsers = false,
   canManageRoles = false,
   canViewAudit = false,
+  navigationGrants = [],
 }: {
   user: AuthUser;
   canManageUsers?: boolean;
   canManageRoles?: boolean;
   canViewAudit?: boolean;
+  navigationGrants?: string[];
 }) {
   const pathname = usePathname();
   const showAdmin = canManageUsers || canManageRoles;
-  const mainNav = [
-    ...baseNav,
-    ...(canViewAudit
-      ? ([{ title: "Audit log", href: "/audit-logs", icon: HistoryIcon }] as const)
-      : []),
-  ];
+  const inventoryGroups = inventoryNavigation(navigationGrants);
+  const manufacturingGroups = manufacturingNavigation(navigationGrants);
 
   return (
     <Sidebar collapsible="icon">
@@ -131,18 +205,51 @@ export function AppSidebar({
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {mainNav.map((item) => (
-                <SidebarMenuItem key={item.href}>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  render={<Link href="/" />}
+                  isActive={pathname === "/"}
+                  tooltip="Dashboard"
+                >
+                  <LayoutDashboardIcon />
+                  <span>Dashboard</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              {inventoryGroups.length > 0 && (
+                <ModuleNavigation
+                  key={`${pathname}:inventory`}
+                  title="Inventory"
+                  icon={PackageIcon}
+                  groups={inventoryGroups}
+                  pathname={pathname}
+                  active={isActivePath(pathname, "/inventory")}
+                />
+              )}
+              {manufacturingGroups.length > 0 && (
+                <ModuleNavigation
+                  key={`${pathname}:manufacturing`}
+                  title="Manufacturing"
+                  icon={ClipboardListIcon}
+                  groups={manufacturingGroups}
+                  pathname={pathname}
+                  active={
+                    isActivePath(pathname, "/manufacturing") ||
+                    isActivePath(pathname, "/manufacturing-orders")
+                  }
+                />
+              )}
+              {canViewAudit && (
+                <SidebarMenuItem>
                   <SidebarMenuButton
-                    render={<Link href={item.href} />}
-                    isActive={isActivePath(pathname, item.href)}
-                    tooltip={item.title}
+                    render={<Link href="/audit-logs" />}
+                    isActive={isActivePath(pathname, "/audit-logs")}
+                    tooltip="Audit log"
                   >
-                    <item.icon />
-                    <span>{item.title}</span>
+                    <HistoryIcon />
+                    <span>Audit log</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-              ))}
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
